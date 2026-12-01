@@ -1,0 +1,91 @@
+# Shared by every dataset and Gym request with the same input/output task class.
+prompts:
+  img2html: >-
+    Reconstruct the supplied image as index.html using native HTML/CSS/JS, SVG or Canvas as needed.
+    Match the full composition at the declared pixel viewport: outer bounds, region sizes,
+    spacing, backgrounds, typography, colors and visible details, including whitespace.
+    For a webpage, preserve column widths, section positions and footer placement.
+    CSS font-size measures the em box, not the dark-pixel height of letters.
+    Calibrate representative text against the rendered comparison using width, baseline and
+    ink height together; do not set font-size directly to measured ink height.
+    Use editable native elements, not an embedded screenshot or programmatic pixel tracing.
+    Use only supplied assets. Inspect the rendered result and finish with index.html.
+  img2svg: >-
+    Reconstruct the supplied image as result.svg using editable SVG shapes, paths and text.
+    Match composition, geometry, fills, outlines and visible details. Preserve any panels,
+    labels, arrows, symbols, curves and annotations present in the image.
+    SVG font-size measures the em box, not the dark-pixel height of letters.
+    Calibrate representative labels against the rendered comparison using width, baseline and
+    ink height together; do not set font-size directly to measured ink height.
+    Preserve text scale, style and line spacing relative to surrounding shapes.
+    Do not embed raster images or programmatically trace target pixels.
+    Inspect the rendered result and finish with result.svg.
+  img2threejs: >-
+    Reconstruct the supplied single image as a real Three.js scene in index.html using local three.module.js.
+    Match visible geometry, proportions, part layout, materials, colors, lighting and camera framing.
+    Use genuine 3D geometry; do not embed or project reference pixels.
+    Inspect the rendered result and finish with index.html.
+  img2blender: >-
+    Reconstruct the supplied single image as a native Blender scene in scene.py.
+    Match visible geometry, silhouette, proportions, part layout, materials, colors and camera framing.
+    Use genuine 3D geometry; do not embed or project reference pixels.
+    Build connected parts in consistent local coordinates: define anchor positions first,
+    then derive attachments from those anchors. Use tapered curves and swept mesh profiles
+    for curved or slender parts; vary repeated elements along their observed centerline
+    to preserve the target silhouette.
+    After rendering, compare the projected outline and the gaps between parts first.
+    Check the width-to-height ratio, bending direction, thickness, endpoints and contacts.
+    Correct geometry that is visibly disconnected or overly thick before material detail.
+    Match the delivered view with the top-level CAMERA dictionary: direction, projection,
+    padding and optional shift_x/shift_y; a manually authored camera is replaced.
+    Use direction to match which surfaces are visible. CAMERA.padding multiplies the fitted
+    view size: larger values zoom OUT and make the object smaller; values below 1 zoom IN
+    and can crop the object. Start near 1.15. For example, an object occupying 80 percent
+    of the image width that should occupy 60 percent needs padding multiplied by 80/60.
+    Changing every object's scale together will not fix occupancy because the camera refits
+    the scene bounds. Change padding for occupancy, and geometry for relative proportions.
+    Keep the main subject's silhouette and composition faithful before adding small detail.
+    Use render to execute the code and inspect the result and finish with scene.py.
+  img2pythoncode: >-
+    Reconstruct the supplied image as a Python/Matplotlib drawing in figure.py.
+    Match composition, geometry, plotted data shapes, colors, typography and any visible annotations.
+    Save the figure using the supplied Python output contract. Draw native elements;
+    do not embed or programmatically trace the reference image.
+    Inspect the rendered result and finish with figure.py.
+  video2html: >-
+    Reconstruct the supplied video in index.html using HTML/CSS/JS, SVG, Canvas or local Three.js as needed.
+    Reconstruct only the supplied clip from its first frame at time zero; original prose is
+    context for visible subjects, not a request to add unseen scenes or extend the clip.
+    Match visible content, layout, colors,
+    typography, camera, transitions and motion throughout the full clip at absolute times.
+    Initialize synchronously, expose window.__VISION2CODE_SET_TIME__(seconds), and set
+    window.__VISION2CODE_READY__=true. Each timestamp starts from a fresh paused page:
+    compute the complete state directly from seconds, without timers or earlier frames.
+    Do not embed the input video or extracted frames. Render all declared times
+    and finish with index.html.
+  video2svg: >-
+    Reconstruct the supplied video as animated editable SVG in result.svg.
+    Match visible shapes, text, colors, transitions and motion throughout the full clip.
+    Use SVG SMIL or CSS animation that can be sought to each absolute timestamp;
+    do not depend on earlier evaluated frames. Do not embed the video or extracted frames.
+    Render all declared times and finish with result.svg.
+  video2threejs: >-
+    Reconstruct the supplied video as a dynamic real Three.js scene in index.html using local three.module.js.
+    Match geometry, materials, layout, lighting, camera and motion throughout the complete clip.
+    Initialize synchronously, expose window.__VISION2CODE_SET_TIME__(seconds), and set
+    window.__VISION2CODE_READY__=true. The time function must update the complete scene and
+    render directly from absolute seconds, independently of earlier frames or animation timers.
+    Do not embed or project reference pixels. Render all declared times and finish with index.html.
+  video2blender: >-
+    Reconstruct the supplied video as a dynamic 3D Blender scene in scene.py.
+    Match visible geometry, materials, scene layout, camera and motion over the complete clip.
+    Use real geometry and animation keyframes; the evaluator reopens the saved scene at
+    the supplied timestamps. Match absolute timing, not just the initial pose.
+    Do not embed or project reference pixels. Render all declared times and finish with scene.py.
+  video2pythoncode: >-
+    Reconstruct the supplied video as a time-conditioned Python/Matplotlib drawing in figure.py.
+    Match visible content, geometry, colors, typography and motion throughout the full clip.
+    The runtime supplies VISION2CODE_TIME in seconds and executes the program independently
+    at each timestamp. Compute the complete drawing directly from that value and save the
+    figure using the supplied Python output contract. Do not embed the video or extracted frames.
+    Render all declared times and finish with figure.py.

@@ -1,0 +1,5 @@
+{
+  "python": "3.13.14 (main, Jun 23 2026, 15:18:27) [Clang 22.1.3 ]",
+  "package_count": 493,
+  "requirements": "../requirements/agent.txt"
+}

@@ -1,0 +1,2 @@
+# Preserve the byte identity and licensing text of imported numerical sources.
+compat/sdk22/** -whitespace

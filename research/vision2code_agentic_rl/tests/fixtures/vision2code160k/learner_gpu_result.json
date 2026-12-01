@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "device": "NVIDIA H800",
+  "checks": [
+    {
+      "maxq": 2049,
+      "maxk": 131072,
+      "chunked_vs_full_output_bitwise_equal": true,
+      "chunked_vs_full_lse_bitwise_equal": true,
+      "old_guard_reproduced": false
+    },
+    {
+      "maxq": 2049,
+      "maxk": 131073,
+      "chunked_vs_full_output_bitwise_equal": true,
+      "chunked_vs_full_lse_bitwise_equal": true,
+      "old_guard_reproduced": true
+    },
+    {
+      "maxq": 2049,
+      "maxk": 139264,
+      "chunked_vs_full_output_bitwise_equal": true,
+      "chunked_vs_full_lse_bitwise_equal": true,
+      "old_guard_reproduced": true
+    },
+    {
+      "maxq": 2049,
+      "maxk": 163840,
+      "chunked_vs_full_output_bitwise_equal": true,
+      "chunked_vs_full_lse_bitwise_equal": true,
+      "old_guard_reproduced": true
+    },
+    {
+      "kind": "every_query_chunk_160k_tail_coverage",
+      "queries": 2049,
+      "max_absolute_error": 0.00048817694187164307
+    }
+  ],
+  "malformed_prefix_rejected": true,
+  "before_sha256": "3a760dc07ce3b59e598d71b857cad265745bdd84394c0ec0c3e14eccb795c958",
+  "after_sha256": "74b3e16f69ecefbb7a91b00c679b58f3cc9a3db197af977c0c8897449ab81590",
+  "scope": "Actual learner query chunking against unchanged20-partition full forward at128k and160k; backward implementation unchanged, model training remains separately verified."
+}

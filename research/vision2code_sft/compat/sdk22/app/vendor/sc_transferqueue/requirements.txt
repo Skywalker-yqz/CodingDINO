@@ -1,0 +1,9 @@
+ray[default]
+tensordict>=0.10.0
+pyzmq
+hydra-core
+numpy
+msgspec
+psutil
+omegaconf
+prometheus_client>=0.20.0

@@ -1,0 +1,15 @@
+{
+  "data_root": "/absolute/path/to/data",
+  "runtime_root": "/absolute/path/to/runtime",
+  "models": "/absolute/path/to/metric_models",
+  "repos": "repos",
+  "nemo_rl": "../..",
+  "agent_runtime": "/absolute/path/to/agent-runtime",
+  "ffmpeg": "/absolute/path/to/media-tools/bin/ffmpeg",
+  "blender": "/absolute/path/to/blender5/opt/blender/blender",
+  "dinov2_large": "/absolute/path/to/dinov2-large",
+  "dinov3_large": "/absolute/path/to/dinov3-vitl16-pretrain-lvd1689m",
+  "cuda_compat": "/absolute/path/to/cuda/compat",
+  "torch_libraries": "/absolute/path/to/torch/lib",
+  "cairo": "/absolute/path/to/cairo"
+}

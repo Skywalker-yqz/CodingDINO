@@ -1,0 +1,9 @@
+subset: subset32
+expected_per_benchmark:
+  drawai_bench: 32
+excluded: []
+benchmarks:
+  drawai_bench:
+    path: vision2code/img_to_svg/drawai_bench
+    output: svg
+task_prompts_file: vision2code_harness_v2_tasks.yaml

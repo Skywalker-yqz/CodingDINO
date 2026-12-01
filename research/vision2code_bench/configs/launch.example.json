@@ -1,0 +1,22 @@
+{
+  "data_root": "/absolute/path/to/data",
+  "dino_model": "/absolute/path/to/dinov2-large",
+  "dino_preprocessor": "/absolute/path/to/dinov2-large/preprocessor_config.json",
+  "ffmpeg_bin": "/absolute/path/to/media-tools/bin",
+  "scoring_library_paths": [
+    "/absolute/path/to/cuda/compat",
+    "/absolute/path/to/torch/lib"
+  ],
+  "scoring_device": "cuda:0",
+  "stream_scoring": true,
+  "endpoint": "http://127.0.0.1:31541/v1/chat/completions",
+  "model": "deepseek-v4.1-flash-1017",
+  "scoring_python": "/absolute/path/to/scoring-env/bin/python",
+  "system_prompt": "SET_BY_PREPARE_RUN",
+  "expected_nodes": 8,
+  "gpus_per_node": 1,
+  "actor_concurrency": 128,
+  "inference_backend": "sglang",
+  "seed": 20261110,
+  "sample_ids": null
+}

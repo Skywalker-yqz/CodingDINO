@@ -1,0 +1,18 @@
+{
+  "branch": "vision2code_supp",
+  "checkout": ".",
+  "harness": "vision2code_harness_v1",
+  "rl_project": "research/vision2code_agentic_rl",
+  "production_config": "configs/vision2code/production_deepseek.json",
+  "qwen_harness_config": "research/vision2code_agentic_rl/configs/harness/vision2code_harness_v1.json",
+  "model": "Qwen3.5-27B",
+  "runtime": {
+    "uv": "uv",
+    "python": "python3",
+    "openhands": "./runtime/agent/OpenHands",
+    "gym": "3rdparty/Gym-workspace/Gym"
+  },
+  "state_root": "./outputs/v2c_state",
+  "sft_project": "research/vision2code_sft",
+  "sft_config": "research/vision2code_sft/configs/deployment.json"
+}

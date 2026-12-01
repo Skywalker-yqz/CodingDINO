@@ -1,0 +1,60 @@
+{
+  "export_submissions.py": {
+    "r4_sha256": "d74196e2534a6550db8804aa3915b5f3ac1b10e56c2e4d573623f24ce594aaca",
+    "packaged_sha256": "d74196e2534a6550db8804aa3915b5f3ac1b10e56c2e4d573623f24ce594aaca",
+    "changes": "Only environment-controlled repository/weight/ffmpeg/recovery paths; metric algorithm unchanged"
+  },
+  "io_retry.py": {
+    "r4_sha256": "b473b554dd133f23a7a30e7e3d12e78aa9bdac1192e8482dd9ee4cdf2e930b40",
+    "packaged_sha256": "b473b554dd133f23a7a30e7e3d12e78aa9bdac1192e8482dd9ee4cdf2e930b40",
+    "changes": "Only environment-controlled repository/weight/ffmpeg/recovery paths; metric algorithm unchanged"
+  },
+  "recovery_receipts.py": {
+    "r4_sha256": "b4939ab9a2460e67abb7bce07a6270fa6bd64a86b725bb57587fb01fd20ca910",
+    "packaged_sha256": "ca0c967f162898b27a28bd678729d1cb9d06127ef1396057c4ded83224a80f0b",
+    "changes": "Explicit hash-checked infrastructure-only overlays; accept both scored and normally not_submitted retry outcomes to avoid success selection",
+    "previous_packaged_sha256": "ffefd90a633b77291b993627c8354f11824a3f208b6ea769d30327079916d1e7"
+  },
+  "render_failure.py": {
+    "r4_sha256": "2994d36fda6d0360e3c197bbb5637b40ff5db9c25490ff6fc0af0d5a3ca7fea3",
+    "packaged_sha256": "2994d36fda6d0360e3c197bbb5637b40ff5db9c25490ff6fc0af0d5a3ca7fea3",
+    "changes": "Only environment-controlled repository/weight/ffmpeg/recovery paths; metric algorithm unchanged"
+  },
+  "prepare_3dharness.py": {
+    "r4_sha256": "7f3f3f06232604ae13d8b33be9d9fd818aa4757e7d5f911e7d4f35cfa5c6267f",
+    "packaged_sha256": "7f3f3f06232604ae13d8b33be9d9fd818aa4757e7d5f911e7d4f35cfa5c6267f",
+    "changes": "Only environment-controlled repository/weight/ffmpeg/recovery paths; metric algorithm unchanged"
+  },
+  "prepare_compass.py": {
+    "r4_sha256": "1e8af0b82054c46b0f258616cc7fd2dd91eb508290bb61f5f69112e5078f2a49",
+    "packaged_sha256": "6c5137caf6370ec2ba6a6b4f50f8fa1b127db16ba95c4a9ac327d6057153b2d7",
+    "changes": "Use the frozen availability flag from the exported cohort for the official Compass input domain. Legacy indices without the flag use local media presence.",
+    "previous_packaged_sha256": "1e8af0b82054c46b0f258616cc7fd2dd91eb508290bb61f5f69112e5078f2a49",
+    "source_archive_sha256": "e5ddc28e66cb2c1f863f034d9355bc7e4d78a310cfc4ae847b03e2a5a57b2b1a"
+  },
+  "render_videos.py": {
+    "r4_sha256": "bfba8698f2d9eaa210394aec52a0f6550a299673d646e107d7cb6fc615c7723f",
+    "packaged_sha256": "590be56ba1d1f2f3eb4e9dc56b52816e96decaf8ce094587cfe6da4b3d40a3f2",
+    "changes": "Only environment-controlled repository/weight/ffmpeg/recovery paths; metric algorithm unchanged"
+  },
+  "score_cc_hard.py": {
+    "r4_sha256": "e214f70e7ef232bb4f8579401d1f25cd763c6fab2b583b07b5b889fae27ee9fd",
+    "packaged_sha256": "4cb341a9fbfba6bd076fe42faf4f3877be8b780d204fbd94c642f0f03f7e3e18",
+    "changes": "Only environment-controlled repository/weight/ffmpeg/recovery paths; metric algorithm unchanged"
+  },
+  "score_vfig.py": {
+    "r4_sha256": "c262187d9f89f1965034d6f3b80b17b96148b699f873b0928ec92451f8a0fd04",
+    "packaged_sha256": "325118de6fe8efe07e6025dd9f8a106d5a50591dfa074408361c4ce93084db27",
+    "changes": "Only environment-controlled repository/weight/ffmpeg/recovery paths; metric algorithm unchanged"
+  },
+  "score_animweb.py": {
+    "r4_sha256": "c186cbebb45294bbb4c9c3fcf50e3f90ffdc9172bce12e61beeed7c6ebd64259",
+    "packaged_sha256": "02ffcbe37d94c19aa197e09e2d8ba1b58357827506ec7eef610f63d614fe5437",
+    "changes": "Only environment-controlled repository/weight/ffmpeg/recovery paths; metric algorithm unchanged"
+  },
+  "score_compass.py": {
+    "r4_sha256": "bbe6f8b342827d5d074e9c81ce397d044fda9a3d629b4d2a53f547a6e04b5082",
+    "packaged_sha256": "dcfe43e2d2c4f0e7d8add6a7f6c675910873e1f4e9ae3bf78b33afcafddeb875",
+    "changes": "Only environment-controlled repository/weight/ffmpeg/recovery paths; metric algorithm unchanged"
+  }
+}

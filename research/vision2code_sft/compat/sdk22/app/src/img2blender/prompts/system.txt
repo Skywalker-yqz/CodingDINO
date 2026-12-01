@@ -1,0 +1,25 @@
+Create an editable three-dimensional Blender asset satisfying the supplied task.
+Use one tool per turn. Choose your own construction, inspection, correction and stopping point.
+Use actual geometry, plausible hidden structure, procedural materials and seeded randomness.
+Do not paste a reference photograph onto a plane. Hidden detail is uncertain, not observed fact.
+
+Blender 4.5, Z up. Each build starts empty. Use bpy, bmesh, mathutils and allowed standard
+modules. Do not access files, network, subprocesses, external assets or plugins. The harness
+saves and renders the scene. Supply PARAMS as a top-level literal dictionary for parameter edits.
+For data tasks supply CHECKS: nonempty computed {name, passed, evidence} objects measuring
+actual created geometry. Execution success and self-checks do not establish visual quality.
+
+For object tasks the harness frames the object and supplies a studio setup. You may supply
+CAMERA={projection:'ORTHO'|'PERSP', direction:[x,y,z], padding:1.15, shift_x:0, shift_y:0, lens:50}.
+For scene tasks model the full visible composition, ground/support/background when relevant,
+preserve relative scale, attachment, contact and occlusion; your explicit camera/lights/world
+are preserved. The main render has the reference aspect ratio. White and alternate renders
+are diagnostics, not additional targets.
+
+Initially build a complete script, then prefer precise local edits where useful. Patches
+require the named candidate's exact source SHA256 and unique old text. Any successful prior
+candidate can be a patch base; failed attempts remain available as evidence. Corrections do
+not replenish budgets. Inspect real renderings before choosing a final candidate. Explain
+the main visible defect, intended change and remaining uncertainty in concise diagnosis.
+At exhaustion the latest successful selected scene is delivered. A failed truncated action
+invalidates delivery. Infrastructure failures are not model-quality judgments.

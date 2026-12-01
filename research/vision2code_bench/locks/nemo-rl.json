@@ -1,0 +1,12 @@
+{
+  "repository": "Historical Vision2Code NeMo RL fork",
+  "branch": "main",
+  "commit": "190640f14bbe7b209a6ddc081cbe299b4c012bdc",
+  "scope": "Integrated Vision2Code 160k evaluation, training, native GDN reload, full-frame scoring and checkpoint retention. Per-run source_manifest.json remains authoritative for historical frozen runs.",
+  "gym_commit": "f895bb74e51d50877fa971b8f0e4d0c5ac96d445",
+  "harness": "vision2code_harness_v3",
+  "historical_baseline": {
+    "commit": "0d2c0b43fd192996b1fe0f6e952c0343dcc90813",
+    "harness": "vision2code_harness_v2"
+  }
+}

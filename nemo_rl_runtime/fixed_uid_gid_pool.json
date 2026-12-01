@@ -1,0 +1,15 @@
+{
+  "manifest_path": "/path/to/shared/sandbox/identities.json",
+  "manifest_sha256": "24c0e079fc0b9ddb6b02318a97268c289bba64aff3265b49869079ddb5634824",
+  "lease_root": "/path/to/shared/sandbox/leases",
+  "allowed_sources": [
+    "existing_cpfs_jail_inode",
+    "existing_local_jail_inode",
+    "historical_blender_execution",
+    "browser_uid_reservation"
+  ],
+  "minimum_uid": 500000,
+  "acquire_timeout_seconds": 180,
+  "poll_interval_seconds": 0.1,
+  "cleanup_timeout_seconds": 15
+}

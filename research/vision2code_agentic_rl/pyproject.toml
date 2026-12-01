@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vision2code-agentic-rl"
+version = "1.0.0"
+description = "Vision2Code Agentic RL with unified Harness v1, Score Centering, 160k context, and multi-encoder rewards."
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.0",
+    "pyyaml>=6.0",
+    "pillow>=10.0",
+    "numpy>=1.26",
+]
+
+[project.scripts]
+vision2code-rl-prepare = "vision2code_agentic_rl.training.rl_config:main"
+vision2code-rl-launch = "vision2code_agentic_rl.training.rl_launch:main"
+vision2code-rl-driver = "vision2code_agentic_rl.training.rl_driver:main"
+vision2code-evaluate = "vision2code_agentic_rl.evaluation.vision2code_harness_v1:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

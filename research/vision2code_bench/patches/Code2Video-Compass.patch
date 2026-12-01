@@ -1,0 +1,41 @@
+diff --git a/evaluation/02_technical_quality/run.py b/evaluation/02_technical_quality/run.py
+index 529bfc5..5bd0c15 100644
+--- a/evaluation/02_technical_quality/run.py
++++ b/evaluation/02_technical_quality/run.py
+@@ -64,7 +64,7 @@ def load_dover(repo: Path, checkpoint: Path, device: torch.device):
+     from dover.models import DOVER  # noqa: E402
+     opt = yaml.safe_load((repo / "dover.yml").read_text())
+     model = DOVER(**opt["model"]["args"]).to(device).eval()
+-    state = torch.load(checkpoint, map_location="cpu")
++    state = torch.load(checkpoint, map_location="cpu", weights_only=False)  # Official pinned SHA-verified DOVER++ checkpoint includes NumPy scalars.
+     model.load_state_dict(state.get("state_dict", state))
+     return model, opt
+ 
+diff --git a/evaluation/08_sequence_alignment/run.py b/evaluation/08_sequence_alignment/run.py
+index 0f8f957..b5d6177 100644
+--- a/evaluation/08_sequence_alignment/run.py
++++ b/evaluation/08_sequence_alignment/run.py
+@@ -31,7 +31,8 @@ SAMPLE_FPS = 4.0
+ BATCH_SIZE = 16
+ MIN_GENERATED_SPAN_RATIO = 0.25
+ MODEL_REVISION = "c6a5fb7d12bbd3cf3b0079253141c3332aaed7da"
+-MODEL_NAME = f"hf-hub:timm/vit_base_patch16_dinov3.lvd1689m@{MODEL_REVISION}"
++import os
++MODEL_NAME = "local-dir:" + os.path.join(os.environ["V2C_MODELS"], "timm__vit_base_patch16_dinov3.lvd1689m")
+ DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+ _MODEL = None
+ _TRANSFORM = None
+diff --git a/evaluation/09_appearance_fidelity/run.py b/evaluation/09_appearance_fidelity/run.py
+index c54a12e..d9a6df9 100644
+--- a/evaluation/09_appearance_fidelity/run.py
++++ b/evaluation/09_appearance_fidelity/run.py
+@@ -146,7 +146,8 @@ def main():
+     device = torch.device(args.device)
+     if device.type == "cuda" and not torch.cuda.is_available():
+         raise SystemExit("CUDA requested but unavailable")
+-    model, preprocess = dreamsim(pretrained=True, device=str(device), dreamsim_type="ensemble")
++    import os
++    model, preprocess = dreamsim(pretrained=True, device=str(device), dreamsim_type="ensemble", cache_dir=os.path.join(os.environ["V2C_MODELS"], "dreamsim"))
+     model.eval()
+     if not args.alignment.is_file():
+         raise FileNotFoundError(f"sequence-alignment results not found: {args.alignment} "

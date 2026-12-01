@@ -1,0 +1,290 @@
+# Full-parameter (non-LoRA) Qwen3.8-27B Medium-Thinking SFT (256k = 262144 tokens, MTP 1+3)
+# Compatible with both H800 GPU (16x8) and PPU SDK22 (8x16)
+policy:
+  model_name: ./models/Qwen3.5-27B
+  tokenizer:
+    name: ./models/Qwen3.5-27B
+    chat_template_kwargs:
+      enable_thinking: true
+      preserve_thinking: true
+      reasoning_effort: medium
+    tokenizer_kwargs: {}
+    use_fastokens: false
+  train_global_batch_size: 64
+  train_micro_batch_size: 1
+  offload_optimizer_for_logprob: false
+  logprob_batch_size: 1
+  logprob_chunk_size: 4096
+  generation_batch_size: 32
+  precision: bfloat16
+  automodel_cfg:
+    enabled: false
+    checkpoint:
+      model_save_format: safetensors
+      save_consolidated: 'false'
+      single_rank_consolidation: false
+      consolidation_timeout_minutes: 30
+    cpu_offload: false
+    sequence_parallel: false
+    activation_checkpointing: false
+    tensor_parallel_size: 1
+    context_parallel_size: 1
+    custom_parallel_plan: null
+    automodel_kwargs: {}
+    lora_cfg:
+      enabled: false
+      target_modules: []
+      exclude_modules: []
+      match_all_linear: true
+      dim: 8
+      alpha: 32
+      dropout: 0.0
+      dropout_position: post
+      lora_A_init: xavier
+      use_triton: true
+      restore_from: null
+  megatron_cfg:
+    enabled: true
+    env_vars:
+      CUDA_DEVICE_MAX_CONNECTIONS: '1'
+    skip_getting_attention_mask_from_dataset: true
+    model_overrides:
+      gdn_gate_beta_in_fp32: false
+    empty_unused_memory_level: 1
+    activation_checkpointing: true
+    recompute_granularity: full
+    recompute_modules: null
+    tensor_model_parallel_size: 4
+    pipeline_model_parallel_size: 2
+    num_layers_in_first_pipeline_stage: null
+    num_layers_in_last_pipeline_stage: null
+    context_parallel_size: 2
+    use_tp_pp_dp_mapping: false
+    node_local_model_parallel: true
+    pipeline_dtype: bfloat16
+    sequence_parallel: true
+    freeze_moe_router: true
+    moe_router_dtype: fp64
+    moe_router_load_balancing_type: none
+    moe_router_bias_update_rate: 0.0
+    moe_permute_fusion: true
+    expert_tensor_parallel_size: 1
+    expert_model_parallel_size: 1
+    defer_fp32_logits: true
+    apply_rope_fusion: false
+    bias_activation_fusion: true
+    force_reconvert_from_hf: false
+    moe_per_layer_logging: false
+    moe_enable_deepep: false
+    moe_token_dispatcher_type: alltoall
+    cuda_graph_impl: none
+    cuda_graph_modules: []
+    cuda_graph_warmup_steps: 3
+    moe_shared_expert_overlap: false
+    fine_grained_activation_offloading: false
+    offload_modules: null
+    use_gloo_process_groups: false
+    moe_hybridep_prepad_packed_inputs: false
+    peft:
+      enabled: false
+      target_modules: []
+      exclude_modules: []
+      dim: 8
+      alpha: 32
+      dropout: 0.0
+      dropout_position: post
+      lora_A_init_method: xavier
+      lora_B_init_method: zero
+      a2a_experimental: false
+      lora_dtype: None
+      restore_from: null
+    optimizer:
+      optimizer: adam
+      lr: 5.0e-06
+      min_lr: 1.0e-06
+      weight_decay: 0.01
+      bf16: true
+      fp16: false
+      params_dtype: float32
+      adam_beta1: 0.9
+      adam_beta2: 0.999
+      adam_eps: 1.0e-08
+      sgd_momentum: 0.9
+      use_distributed_optimizer: true
+      use_precision_aware_optimizer: true
+      clip_grad: 1.0
+      optimizer_cpu_offload: false
+      optimizer_offload_fraction: 0.0
+      overlap_cpu_optimizer_d2h_h2d: false
+    scheduler:
+      start_weight_decay: 0.01
+      end_weight_decay: 0.01
+      weight_decay_incr_style: constant
+      lr_decay_style: cosine
+      lr_decay_iters: 153
+      lr_warmup_iters: 20
+      lr_warmup_init: 1.0e-06
+    distributed_data_parallel_config:
+      grad_reduce_in_fp32: true
+      overlap_grad_reduce: true
+      overlap_param_gather: false
+      use_custom_fsdp: false
+      data_parallel_sharding_strategy: optim_grads_params
+    checkpoint:
+      async_save: false
+      ckpt_assume_constant_structure: true
+      ckpt_fully_parallel_load_exchange_algo: gather_rounds
+      load_rng: true
+    gradient_accumulation_fusion: false
+    use_fused_weighted_squared_relu: false
+    use_fused_linear_logprobs: false
+    fused_linear_logprobs_chunk_size: 256
+    fp32_lm_head: false
+    mtp_num_layers: 3
+    mtp_loss_scaling_factor: 0.1
+    train_iters: 153
+    mtp_use_repeated_layer: true
+    mtp_detach_heads: false
+    fp8_cfg:
+      enabled: false
+      fp8: e4m3
+      fp8_recipe: blockwise
+      fp8_param: false
+    fp4_cfg:
+      enabled: false
+      fp4: e2m1
+      fp4_recipe: nvfp4
+      fp4_param: false
+    first_last_layers_bf16: false
+    num_layers_at_start_in_bf16: 1
+    num_layers_at_end_in_bf16: 1
+  draft:
+    speculator_type: eagle3
+    enabled: false
+    model_name: null
+    loss_weight: 0.1
+    num_layers: null
+    aux_layer_indices: null
+    optimizer: null
+    token_chunk_size: 4096
+  hf_config_overrides: {}
+  dynamic_batching:
+    enabled: false
+    train_mb_tokens: 262144
+    logprob_mb_tokens: 262144
+    sequence_length_round: 64
+  sequence_packing:
+    enabled: true
+    train_mb_tokens: 262144
+    logprob_mb_tokens: 262144
+    algorithm: modified_first_fit_decreasing
+    microbatch_order: packer
+    fuse_loss: true
+    max_sequences_per_bin: 1
+    sequence_length_round: 64
+  make_sequence_length_divisible_by: 16
+  max_total_sequence_length: 262144
+  max_grad_norm: 1.0
+  refit_buffer_size_gb: 1
+  optimizer:
+    name: torch.optim.AdamW
+    kwargs:
+      lr: 1.0e-05
+      weight_decay: 0.01
+      betas:
+      - 0.9
+      - 0.999
+      eps: 1.0e-08
+  scheduler:
+  - name: torch.optim.lr_scheduler.LinearLR
+    kwargs:
+      start_factor: 0.1
+      end_factor: 1.0
+      total_iters: 50
+  - name: torch.optim.lr_scheduler.ConstantLR
+    kwargs:
+      factor: 1.0
+      total_iters: 10000000000
+  - milestones:
+    - 50
+  is_vlm: true
+  worker_extension_cls_fqn: fast_worker.FastSFTWorker
+data:
+  backend: hf
+  max_input_seq_length: 262144
+  add_bos: false
+  add_eos: false
+  add_generation_prompt: false
+  shuffle: false
+  num_workers: 0
+  train:
+    dataset_name: sft_data.FrozenSFTDataset
+    data_path: ${oc.env:V2C_SFT_DATA_ROOT}/data/${oc.env:V2C_SFT_MODE}
+  validation: null
+  default:
+    chat_key: messages
+    prompt_file: null
+    system_prompt_file: null
+    processor: sft_processor
+sft:
+  max_num_steps: 153
+  max_num_epochs: 1
+  val_period: 0
+  val_batches: 8
+  val_global_batch_size: 32
+  val_micro_batch_size: 1
+  val_at_start: false
+  val_at_end: false
+  seed: 42
+  only_unmask_final: false
+logger:
+  log_dir: ${oc.env:BLENDER_RUN_ROOT}/logs
+  wandb_enabled: false
+  swanlab_enabled: false
+  tensorboard_enabled: true
+  mlflow_enabled: false
+  wandb:
+    project: sft-dev
+    name: sft-dev-squad
+    entity: null
+    id: null
+    resume: null
+    log_nemo_gym_full_result_tables: false
+  tensorboard:
+    log_dir: tb_logs-sft-dev-squad
+    metric_name_map: null
+    include_unmapped_metrics: false
+    flush_secs: 120
+    metric_denominators: {}
+    log_hyperparameters: true
+  swanlab:
+    project: sft-dev
+    name: sft-dev-squad
+  mlflow:
+    experiment_name: sft-dev
+    run_id: null
+    run_name: sft-dev-squad
+    tracking_uri: http://localhost:5000
+    artifact_location: null
+  monitor_gpus: false
+  jsonl_enabled: false
+  gpu_monitoring:
+    collection_interval: 10.0
+    flush_interval: 10.0
+  num_val_samples_to_print: 0
+cluster:
+  gpus_per_node: 16
+  num_nodes: 8
+  master_port_range_low: null
+  master_port_range_high: null
+  segment_size: null
+checkpointing:
+  enabled: true
+  checkpoint_dir: ${oc.env:BLENDER_RUN_ROOT}/checkpoints
+  metric_name: null
+  higher_is_better: false
+  save_period: 25
+  keep_top_k: 2
+  checkpoint_must_save_by: null
+  save_optimizer: true
+telemetry: null

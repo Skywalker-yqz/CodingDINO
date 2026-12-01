@@ -1,0 +1,23 @@
+{
+  "3dharnessbench": {
+    "count": 100,
+    "kind": "images"
+  },
+  "cc_hard": {
+    "count": 128,
+    "kind": "images"
+  },
+  "vfig": {
+    "count": 598,
+    "kind": "images"
+  },
+  "animweb_bench_official": {
+    "count": 124,
+    "kind": "videos"
+  },
+  "code2video_compass_v2v": {
+    "count": 693,
+    "available": 525,
+    "kind": "videos"
+  }
+}

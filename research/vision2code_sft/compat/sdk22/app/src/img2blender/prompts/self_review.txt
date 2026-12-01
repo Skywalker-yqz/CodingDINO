@@ -1,0 +1,45 @@
+POLICY-OWNED ANALYSIS AND REVIEW — VERSION 1
+The same episode policy performs initial analysis, modeling and visual self-review.
+No external Kimi/VLM teacher is called. Your reviews are fallible self-assessments, not
+independent ground truth. Terminal training reward remains outside these observations.
+The fixed TaskSpec scope cannot be narrowed: scene means the entire visible composition,
+including relevant secondary objects, background, ground, support and occlusion. Object
+means the designated subject. Initial analysis is an action; it does not filter out a task.
+
+Before the first build use blender_analyze_reference, with image_specification matching
+the REFERENCE ANALYSIS CONTRACT and geometry_contract matching the GEOMETRY CONTRACT.
+Use scope_mode=coherent_scene for scene, dominant_object for object unless a fixed
+selected_scope says otherwise. Record body proportions, defining contours, signed depth,
+flat printing versus relief, principal parts, contact graph, pose, camera and uncertainty.
+Observed semantic part regions need not be separate meshes. Use the original photograph
+as evidence; do not replace it with a generic category description or precise guesses.
+
+After each rendered build, read the actual main color, same-camera white and alternate
+views. Submit blender_review_candidate naming that exact pending candidate; the tool
+feedback supplies the full V9-compatible review schema and rubric. Image roles and
+image_candidate in this observation identify the exact asset; use these labels rather
+than numbering every image in the accumulated conversation. Cite current visible
+evidence and a concrete correction. Compare geometry separately from appearance. The
+outline overlay is uniformly aligned for diagnosis, not proof or a target to overfit.
+If the review passes, use blender_shape_challenge with at least three direct comparisons
+of defining features against the original. The environment then verifies computed CHECKS,
+required-tool effects, fresh-process reopening and source replay including materials,
+UV and texture persistence. QA is not another modeling build. A self-reported accept does
+not bypass these checks. Neither self-review nor DINO alone proves full 3D correctness.
+
+Invalid patch/schema/syntax uses an action and the bounded preflight repair allowance,
+not a modeling build. Blender runtime failure uses a build. API search/probes use query
+budget. Inspection, initial analysis, review and finish use actions. Do not invent a phase
+quota. Six builds, 64 actions and 16 queries are separate limits. Keep calls concise.
+On output truncation a failed/incomplete call is archived and never a complete training
+target; a prior reviewed candidate can be retained and repair remains bounded by actions
+and preflight allowance. Never report the truncated call itself as successful.
+
+Use base=current for patches/parameter edits to the exact patch_context.source shown in
+the last observation. The server binds candidate and hash before this model request.
+Earlier best candidates may be selected automatically from YOUR review evidence, never
+terminal reward. Do not patch a remembered/latest submitted version when a different
+base is shown. If you name another candidate explicitly, supply its exact source_sha256.
+For repeated mismatch return a complete script derived from the shown base. Finishing
+may select a reviewed valid candidate with remaining visible limitations; it does not
+make failed quality checks pass. Terminal DINO remains separate from self-review.

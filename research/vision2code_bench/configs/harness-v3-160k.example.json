@@ -1,0 +1,164 @@
+{
+  "agent": "codex",
+  "max_model_calls": 100,
+  "max_tool_calls": 100,
+  "max_output_tokens": 163840,
+  "max_turn_tokens": 16384,
+  "context_tokens": 163840,
+  "wall_seconds": null,
+  "context_tokenizer": "/absolute/path/to/Qwen3.8-27B",
+  "max_renders": 6,
+  "temperature": 0.6,
+  "thinking": false,
+  "video_frames": 8,
+  "video_fps": 2.0,
+  "video_max_frames": 128,
+  "video_max_side": 512,
+  "video_initial_attachment": "scoring_frames",
+  "video_frame_labels": true,
+  "video_instruction_delivery": "read_only",
+  "shell_base": "/absolute/path/to/analysis-strict-v1",
+  "runtime_profiles": {
+    "html": {
+      "task_types": [
+        "html"
+      ],
+      "base": "/absolute/path/to/vision2code-runtime-v2",
+      "memory_bytes": 3221225472,
+      "cpu_seconds": 240
+    },
+    "video_html": {
+      "task_types": [
+        "html"
+      ],
+      "base": "/absolute/path/to/vision2code-runtime-v2",
+      "memory_bytes": 3221225472,
+      "cpu_seconds": 240,
+      "temporal": {
+        "max_frames_per_render": 128,
+        "independent_frames": true,
+        "software_canvas": true,
+        "validate_webgl_uniforms": true
+      }
+    },
+    "svg": {
+      "task_types": [
+        "svg"
+      ],
+      "base": "/absolute/path/to/vision2code-runtime-v2",
+      "memory_bytes": 3221225472,
+      "cpu_seconds": 240
+    },
+    "video_svg": {
+      "task_types": [
+        "svg"
+      ],
+      "base": "/absolute/path/to/vision2code-runtime-v2",
+      "memory_bytes": 3221225472,
+      "cpu_seconds": 240,
+      "temporal": {
+        "max_frames_per_render": 128,
+        "independent_frames": true,
+        "software_canvas": true
+      }
+    },
+    "threejs": {
+      "task_types": [
+        "threejs"
+      ],
+      "base": "/absolute/path/to/vision2code-runtime-v2",
+      "memory_bytes": 3221225472,
+      "cpu_seconds": 240
+    },
+    "video_threejs": {
+      "task_types": [
+        "threejs"
+      ],
+      "base": "/absolute/path/to/vision2code-runtime-v2",
+      "memory_bytes": 3221225472,
+      "cpu_seconds": 240,
+      "temporal": {
+        "max_frames_per_render": 128,
+        "independent_frames": true,
+        "software_canvas": true,
+        "validate_webgl_uniforms": true
+      }
+    },
+    "blender": {
+      "config": {
+        "build_hash": "a3db93c5b259",
+        "cpu_seconds": 240,
+        "jail": "/absolute/path/to/blender5",
+        "memory_mb": 8192,
+        "min_faces": 1,
+        "require_checks": false,
+        "resolution": 512,
+        "samples": 8,
+        "threads": 2,
+        "timeout_seconds": 300,
+        "version": "5.0.1",
+        "workers": 4,
+        "auxiliary_views": false,
+        "background": "white"
+      },
+      "contract": "blender_5_0_1",
+      "task_types": [
+        "blender"
+      ]
+    },
+    "pythoncode": {
+      "task_types": [
+        "chart"
+      ],
+      "dialect": "python",
+      "base": "/absolute/path/to/pythoncode",
+      "render_base": "/absolute/path/to/vision2code-runtime-v2",
+      "memory_bytes": 2147483648,
+      "options": {
+        "seed": 42,
+        "dpi": 150
+      }
+    }
+  },
+  "task_profiles": {
+    "html": "html",
+    "video_html": "video_html",
+    "svg": "svg",
+    "video_svg": "video_svg",
+    "threejs": "threejs",
+    "video_threejs": "video_threejs",
+    "blender": "blender",
+    "video_blender": "blender",
+    "chart": "pythoncode",
+    "video_chart": "pythoncode"
+  },
+  "threejs_asset": "/absolute/path/to/three.module.js",
+  "use_geometry_helpers": true,
+  "video_detailed_comparison": true,
+  "candidate_visual_review": false,
+  "efficiency": {
+    "enabled": true,
+    "history_rounds": 6,
+    "visual_rounds": 1,
+    "source_snapshot_chars": 65536,
+    "draft_after_calls": 8,
+    "truncation_retry_tokens": 8192,
+    "readonly_streak": 4,
+    "completion_warning_calls": 4,
+    "completion_warning_output_tokens": 8192,
+    "submission_reserve_tokens": 2048,
+    "submission_trigger_context_tokens": 6144,
+    "externalize_trace_images": true,
+    "render_comparison": true,
+    "compact_tool_feedback": true,
+    "feedback_diagnostic_limit": 5
+  },
+  "harness_version": "vision2code_harness_v3",
+  "top_p": 0.95,
+  "model_family": "qwen",
+  "deepseek_reasoning_effort": 25,
+  "first_render_warning_context_tokens": 65536,
+  "thinking_budget_tokens": 8192,
+  "max_unsubmitted_prose_corrections": 2,
+  "video_input_max_edge": 768
+}

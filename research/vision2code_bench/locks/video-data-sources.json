@@ -1,0 +1,10 @@
+{
+  "animweb": {
+    "repo": "starry1001/AnimWeb-Bench",
+    "revision": "ed7ac9748b9fd4193c4d9dc11c4c5bf6f837b5c5"
+  },
+  "compass": {
+    "repo": "code2video-compass/Code2Video-Compass",
+    "revision": "72c492ddceaf41849ec317d73ae8846d96e2ffea"
+  }
+}

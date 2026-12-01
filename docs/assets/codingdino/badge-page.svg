@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="98" height="20" viewBox="0 0 98 20" role="img" aria-label="Project Page">
+  <title>Project Page</title>
+  <path fill="#367ab5" d="M0 0h98v20H0z"/>
+  <g transform="translate(4 2)"><g fill="none" stroke="#ebf7ff" stroke-width="1.05"><circle cx="8" cy="8" r="6.6"/><ellipse cx="8" cy="8" rx="3.1" ry="6.6"/><path d="M1.4 8h13.2M2.4 4.8c3.2 1 8 1 11.2 0M2.4 11.2c3.2-1 8-1 11.2 0"/></g></g>
+  <text x="24" y="14" fill="#fff" font-family="Verdana,Arial,sans-serif" font-size="11">Project Page</text>
+</svg>

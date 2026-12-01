@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "supervision_policy": "all_native_llm_outputs_v1",
+  "data_root": "/path/to/vision2code/data/sft_fulltrace",
+  "output_root": "/path/to/vision2code/outputs/sft_ppu_default",
+  "student": "/path/to/vision2code/models/Qwen3.5-27B",
+  "expected_samples": 13577,
+  "model_cache_root": "/path/to/vision2code/cache/model_cache",
+  "pretrained_conversion_cache": "/path/to/vision2code/cache/hf_conversion",
+  "recipe": "configs/sft_qwen35_27b_mtp13.yaml",
+  "runtime": "/path/to/vision2code/runtime/sdk22",
+  "uv": "uv",
+  "cpu_python": "python3",
+  "transport_profile": "socket",
+  "socket_ifname": "eth0",
+  "dataset_helper_cache_root": "/path/to/vision2code/cache/dataset_helpers",
+  "manifest_sha256": {
+    "think": "43c9736035fc6ebf5096d466d61d727d045ec20d2a449f0f2ee7b63eee06bcbc",
+    "no_think": "b8f856058bebfa1c03a6ea0b8da5258607a647cf5b0703439cc0355ea4930b61"
+  }
+}

@@ -1,0 +1,20 @@
+subset: full
+expected_per_benchmark:
+  3dharnessbench: 100
+  cc_hard: 128
+  vfig: 598
+excluded:
+- animation2code
+- 3dcodebench
+- 4dcodebench
+benchmarks:
+  3dharnessbench:
+    path: vision2code/img_to_3d/3dharnessbench
+    output: blender
+  cc_hard:
+    path: vision2code/img_to_web/cc_hard
+    output: html
+  vfig:
+    path: vision2code/img_to_svg/vfig
+    output: svg
+task_prompts_file: vision2code_harness_v2_tasks.yaml

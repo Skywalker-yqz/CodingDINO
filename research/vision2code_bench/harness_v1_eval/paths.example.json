@@ -1,0 +1,25 @@
+{
+  "context_tokenizer": "/path/to/models/Qwen3.5-27B",
+  "shell_base": "/path/to/sandboxes/analysis-strict-v1",
+  "render_base": "/path/to/sandboxes/vision2code-runtime-v2",
+  "blender_jail": "/path/to/sandboxes/blender5",
+  "pythoncode_base": "/path/to/sandboxes/pythoncode",
+  "threejs_asset": "/path/to/assets/three.module.js",
+  "ffmpeg_bin": "/path/to/tools/ffmpeg/bin",
+  "dino_model": "/path/to/models/dinov2-large",
+  "dinov3_model": "/path/to/models/dinov3-vitl16-pretrain-lvd1689m",
+  "scoring_python": "/path/to/runtime/mcore_fast/bin/python",
+  "agent_runtime": "/path/to/runtime/agent",
+  "cairo_root": "/path/to/runtime/cairo",
+  "vllm_python": "/path/to/runtime/vllm_fast/bin/python",
+  "vllm_learner_packages": "/path/to/runtime/mcore_fast/lib/python3.13/site-packages",
+  "scoring_library_paths": [
+    "/path/to/cuda/compat",
+    "/path/to/cudnn/lib"
+  ],
+  "vllm_library_paths": [
+    "/path/to/cuda/compat",
+    "/path/to/cudnn/lib",
+    "/path/to/z3/lib"
+  ]
+}

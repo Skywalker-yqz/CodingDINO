@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="153" height="20" viewBox="0 0 153 20" role="img" aria-label="Model on ModelScope">
+  <title>Model on ModelScope</title>
+  <path fill="#fff" d="M0 0h24v20H0z"/><path fill="purple" d="M24 0h129v20H24z"/>
+  <g transform="translate(5 3.72) scale(.06278)"><path fill="#624aff" d="m0,89.84l25.65,0l0,25.64999l-25.65,0l0,-25.64999z"/><path fill="#624aff" d="m99.14,115.49l25.65,0l0,25.65l-25.65,0l0,-25.65z"/><path fill="#624aff" d="m176.09,141.14l-25.64999,0l0,22.19l47.84,0l0,-47.84l-22.19,0l0,25.65z"/><path fill="#36cfd1" d="m124.79,89.84l25.65,0l0,25.64999l-25.65,0l0,-25.64999z"/><path fill="#36cfd1" d="m0,64.19l25.65,0l0,25.65l-25.65,0l0,-25.65z"/><path fill="#624aff" d="m198.28,89.84l25.64999,0l0,25.64999l-25.64999,0l0,-25.64999z"/><path fill="#36cfd1" d="m198.28,64.19l25.64999,0l0,25.65l-25.64999,0l0,-25.65z"/><path fill="#624aff" d="m150.44,42l0,22.19l25.64999,0l0,25.65l22.19,0l0,-47.84l-47.84,0z"/><path fill="#36cfd1" d="m73.49,89.84l25.65,0l0,25.64999l-25.65,0l0,-25.64999z"/><path fill="#624aff" d="m47.84,64.19l25.65,0l0,-22.19l-47.84,0l0,47.84l22.19,0l0,-25.65z"/><path fill="#624aff" d="m47.84,115.49l-22.19,0l0,47.84l47.84,0l0,-22.19l-25.65,0l0,-25.65z"/></g>
+  <text x="88.5" y="14" text-anchor="middle" font-family="Verdana,Arial,sans-serif" font-size="11" fill="#fff">Model on ModelScope</text>
+</svg>

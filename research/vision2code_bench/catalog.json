@@ -1,0 +1,188 @@
+{
+  "schema_version": "vision2code_bench.catalog.v1",
+  "families": 6,
+  "entries": [
+    {
+      "id": "3dcodebench",
+      "family": "img_to_3d",
+      "group": "vision2code",
+      "path": "data/vision2code/img_to_3d/3dcodebench",
+      "full": "data/vision2code/img_to_3d/3dcodebench/full/manifest.jsonl",
+      "subset32": "data/vision2code/img_to_3d/3dcodebench/subset32/manifest.jsonl",
+      "sources": [
+        {
+          "repo": "YipengGao/3DCode",
+          "revision": "b9ebb354234efcec00573e31917a07fe11603742",
+          "url": "https://huggingface.co/datasets/YipengGao/3DCode"
+        }
+      ],
+      "priority": "high",
+      "candidate": false,
+      "harness_adapter": "image_task_existing",
+      "published_only": true
+    },
+    {
+      "id": "3dharnessbench",
+      "family": "img_to_3d",
+      "group": "vision2code",
+      "path": "data/vision2code/img_to_3d/3dharnessbench",
+      "full": "data/vision2code/img_to_3d/3dharnessbench/full/manifest.jsonl",
+      "subset32": "data/vision2code/img_to_3d/3dharnessbench/subset32/manifest.jsonl",
+      "sources": [
+        {
+          "repo": "lingada/3DHarnessBench",
+          "revision": "e315b53dcdb01fcf49b6c285594e0ee6ca9940a2",
+          "url": "https://huggingface.co/datasets/lingada/3DHarnessBench"
+        }
+      ],
+      "priority": "high",
+      "candidate": false,
+      "harness_adapter": "image_task_existing",
+      "published_only": true
+    },
+    {
+      "id": "animation2code",
+      "family": "animation2code",
+      "group": "video2code",
+      "path": "data/video2code/animation2code",
+      "full": "data/video2code/animation2code/full/manifest.jsonl",
+      "subset32": "data/video2code/animation2code/subset32/manifest.jsonl",
+      "sources": [
+        {
+          "repo": "anim2code/dataset",
+          "revision": "f8a0a07d1c28cb04aeeeb1ea0eb49df058fbccda",
+          "url": "https://huggingface.co/datasets/anim2code/dataset"
+        }
+      ],
+      "priority": "normal",
+      "candidate": false,
+      "harness_adapter": "requires_official_output_protocol_adapter",
+      "published_only": true
+    },
+    {
+      "id": "animation2web",
+      "family": "animation2code",
+      "group": "video2code",
+      "path": "data/video2code/animation2web",
+      "full": "data/video2code/animation2web/full/manifest.jsonl",
+      "subset32": "data/video2code/animation2web/subset32/manifest.jsonl",
+      "sources": [
+        {
+          "repo": "anim2code/dataset",
+          "revision": "f8a0a07d1c28cb04aeeeb1ea0eb49df058fbccda",
+          "url": "https://huggingface.co/datasets/anim2code/dataset"
+        }
+      ],
+      "priority": "normal",
+      "candidate": false,
+      "harness_adapter": "requires_official_output_protocol_adapter",
+      "published_only": true,
+      "source_benchmark": "animation2code",
+      "independent_dataset": false,
+      "task": "animation_video_to_html_css_js"
+    },
+    {
+      "id": "4dcodebench",
+      "family": "4dcodebench",
+      "group": "video2code",
+      "path": "data/video2code/4dcodebench",
+      "full": "data/video2code/4dcodebench/full/manifest.jsonl",
+      "subset32": "data/video2code/4dcodebench/subset32/manifest.jsonl",
+      "sources": [
+        {
+          "repo": "4DCodeBench/Dataset-Real-World",
+          "revision": "2e6f267c94b9a61afd2c82852765758afe838f33",
+          "url": "https://huggingface.co/datasets/4DCodeBench/Dataset-Real-World"
+        },
+        {
+          "repo": "4DCodeBench/Dataset-Synthetic",
+          "revision": "6b634b2ef9e63ffa6b78639c16b6859717423a59",
+          "url": "https://huggingface.co/datasets/4DCodeBench/Dataset-Synthetic"
+        }
+      ],
+      "priority": "normal",
+      "candidate": false,
+      "harness_adapter": "requires_official_output_protocol_adapter",
+      "published_only": true
+    },
+    {
+      "id": "code2video_compass_v2v",
+      "family": "code2video_compass",
+      "group": "video2code",
+      "path": "data/video2code/code2video_compass_v2v",
+      "full": "data/video2code/code2video_compass_v2v/full/manifest.jsonl",
+      "subset32": "data/video2code/code2video_compass_v2v/subset32/manifest.jsonl",
+      "sources": [
+        {
+          "repo": "code2video-compass/Code2Video-Compass",
+          "revision": "9eaa58a0f8538df59895c88797e99772a6a345d5",
+          "url": "https://huggingface.co/datasets/code2video-compass/Code2Video-Compass"
+        }
+      ],
+      "priority": "normal",
+      "candidate": true,
+      "harness_adapter": "requires_official_output_protocol_adapter",
+      "published_only": true
+    },
+    {
+      "id": "cc_hard",
+      "family": "img_to_web",
+      "group": "vision2code",
+      "path": "data/vision2code/img_to_web/cc_hard",
+      "full": "data/vision2code/img_to_web/cc_hard/full/manifest.jsonl",
+      "subset32": "data/vision2code/img_to_web/cc_hard/subset32/manifest.jsonl",
+      "sources": [
+        {
+          "repo": "xcodemind/CC-HARD",
+          "revision": "f9339b3d2098fd856bef000d9ce6234032176f7b",
+          "url": "https://huggingface.co/datasets/xcodemind/CC-HARD"
+        }
+      ],
+      "priority": "normal",
+      "candidate": false,
+      "harness_adapter": "image_task_existing",
+      "published_only": true
+    },
+    {
+      "id": "vfig",
+      "family": "img_to_svg",
+      "group": "vision2code",
+      "path": "data/vision2code/img_to_svg/vfig",
+      "full": "data/vision2code/img_to_svg/vfig/full/manifest.jsonl",
+      "subset32": "data/vision2code/img_to_svg/vfig/subset32/manifest.jsonl",
+      "sources": [
+        {
+          "repo": "QijiaHe/VFIG-Bench",
+          "revision": "fd3def07ceb3c3af4ea4c37be642972559827226",
+          "url": "https://huggingface.co/datasets/QijiaHe/VFIG-Bench"
+        }
+      ],
+      "priority": "normal",
+      "candidate": false,
+      "harness_adapter": "image_task_existing",
+      "published_only": true
+    },
+    {
+      "id": "drawai_bench",
+      "family": "img_to_svg",
+      "group": "vision2code",
+      "path": "data/vision2code/img_to_svg/drawai_bench",
+      "full": "data/vision2code/img_to_svg/drawai_bench/full/manifest.jsonl",
+      "subset32": "data/vision2code/img_to_svg/drawai_bench/subset32/manifest.jsonl",
+      "sources": [
+        {
+          "repo": "caopu/DrawAI-Bench-Lite",
+          "revision": "711808882430bb59526e89218f6621baa1dda4d0",
+          "url": "https://huggingface.co/datasets/caopu/DrawAI-Bench-Lite"
+        }
+      ],
+      "paper": "https://arxiv.org/abs/2608.00548",
+      "priority": "normal",
+      "candidate": false,
+      "harness_adapter": "image_task_existing",
+      "published_only": true
+    }
+  ],
+  "subset_seed": 20261110,
+  "subset_max": 32
+}

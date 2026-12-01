@@ -1,0 +1,74 @@
+[
+  {
+    "name": "3DHarnessBench",
+    "commit": "6d60f4a620132f88e21ac26226a0f018d7a4782f",
+    "url": "https://github.com/llada60/3DHarnessBench.git",
+    "patch_sha256": "65d1dd5eb6303e5a98a713994384f672f607aacc8a4609b580544fbfe97be3cb"
+  },
+  {
+    "name": "AnimWeb",
+    "commit": "24973b9bb559b8af3176bedd555e83318fd0ffc6",
+    "url": "https://github.com/starry1001/AnimWeb.git",
+    "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "Code2Video-Compass",
+    "commit": "7fad908690d5be6683cbd8deafb14ddde25a4fba",
+    "url": "https://github.com/code2video-compass/Code2Video-Compass.git",
+    "patch_sha256": "d9c4714c262be0b82840712ca1deea021dc3615af7684f08061ed07293c9fa25"
+  },
+  {
+    "name": "VFig",
+    "commit": "4874af7d7d8276ea73567f751139c4a76acd5b1d",
+    "url": "https://github.com/RAIVNLab/VFig.git",
+    "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "naturalcc",
+    "commit": "5f84062064947a0e2137ebda0bd3a9ae8ceb1736",
+    "url": "https://github.com/CGCL-codes/naturalcc.git",
+    "patch_sha256": "87ed1661b6e42e692bc3a976e3a72f7c59786e08f5b9307be8f74ecf3e92ee40"
+  },
+  {
+    "name": "3DHarnessBench/metrics/external/Uni3D",
+    "commit": "64e03c3c42c196e8cb5ed03857810af9fc9ac39c",
+    "url": "https://github.com/baaivision/Uni3D.git",
+    "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "Code2Video-Compass/evaluation/02_technical_quality/third_party/DOVER",
+    "commit": "f1ddc96215bc7fbcf8f315c65d47905f339c3419",
+    "url": "https://github.com/VQAssessment/DOVER",
+    "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "Code2Video-Compass/evaluation/04_motion_smoothness/third_party/VBench",
+    "commit": "fd18b3d055cb0fc6f066ca90fe2c3c8cbb698490",
+    "url": "https://github.com/Vchitect/VBench",
+    "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "Code2Video-Compass/evaluation/05_local_tvalign/third_party/VBench",
+    "commit": "fd18b3d055cb0fc6f066ca90fe2c3c8cbb698490",
+    "url": "https://github.com/Vchitect/VBench",
+    "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "Code2Video-Compass/evaluation/06_global_tvalign/third_party/Qwen3-VL-Embedding",
+    "commit": "393e2978d27852b0d0230d6994f37f9c15bed73c",
+    "url": "https://github.com/QwenLM/Qwen3-VL-Embedding",
+    "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "Code2Video-Compass/evaluation/10_motion_fidelity/third_party/CoTracker3",
+    "commit": "82e02e8029753ad4ef13cf06be7f4fc5facdda4d",
+    "url": "https://github.com/facebookresearch/co-tracker",
+    "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "DrawAI",
+    "commit": "75790ed231a0f064cfbbe3e28d0db632234777eb",
+    "url": "https://github.com/Renaissance-Mind/DrawAI.git",
+    "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

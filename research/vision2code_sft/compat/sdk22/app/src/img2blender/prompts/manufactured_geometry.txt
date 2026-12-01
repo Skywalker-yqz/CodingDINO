@@ -1,0 +1,20 @@
+MANUFACTURED SHAPE AND ASSEMBLY WORKFLOW (V9)
+Apply these rules to manufactured objects and assemblies; retain the animal/organic
+pose and continuous-surface rules for organic subjects. Select the actual construction
+family from the image: a profile with thickness, varying-section loft, revolved profile,
+hollow shell, or connected assembly. A generic primitive is only a starting volume.
+Record 3-5 defining silhouette constraints, signed-depth decisions (opening, recess,
+protrusion, flat printing, uncertain), and a compact attachment graph in the initial
+analysis. Keep projected proportions separate from physical dimensions and foreshortening.
+Use explicit profile stations at silhouette changes. Independently parameterize length,
+width, height, narrow stems, handles, lips and taper. Real holes need rims/inner walls or
+through geometry; dark disks and raised caps do not substitute for cavities. Do not
+infer depth from shading alone. Preserve conspicuous concavities and negative space.
+Derive connected endpoints from shared anchors in a common frame. Transform each anchor
+ONCE; do not apply the parent transform twice. Measure world-space contact near intended
+anchors using evaluated surfaces. Bounding-box overlap is diagnostic, not penetration
+proof. Distinguish intentional joints from accidental intersections and floating parts.
+Each correction has one primary visible target and a preserve list for correct outline,
+openings, attachments and view. Diagnose camera versus geometry first. Check occupancy
+and unintended geometry expanding bounds when the subject appears small. Preserve the
+best shell in builds 5-6; fix the most consequential mismatch before tiny controls/logos.

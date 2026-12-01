@@ -1,0 +1,4 @@
+# Reward 2: Standalone DINOv3-ViT-L/16 (Rank0=DINOv2 metric, Rank1=DINOv3 reward)
+reward_config:
+  encoder: dinov3_l
+  dinov3_model: ./models/dinov3-vitl16-pretrain-lvd1689m

@@ -1,0 +1,111 @@
+diff --git a/core/harness/agent_registry.py b/core/harness/agent_registry.py
+index 6c251e0..c56e4ee 100644
+--- a/core/harness/agent_registry.py
++++ b/core/harness/agent_registry.py
+@@ -9,6 +9,7 @@ from __future__ import annotations
+ 
+ 
+ AGENT_CHOICES = (
++    "harness-qwen27b", "harness-ds-nonthinking", "harness-ds-low25",
+     "gpt-6-astra",
+     "gpt-5-6-sol",
+     "kimi-k3",
+diff --git a/metrics/evaluate.py b/metrics/evaluate.py
+index e7f5d8c..12e98a3 100644
+--- a/metrics/evaluate.py
++++ b/metrics/evaluate.py
+@@ -194,7 +194,7 @@ def selected_instances(model_dir: Path, gt_root: Path,
+     available = {
+         d.name for d in model_dir.iterdir()
+         if d.is_dir() and not d.name.startswith("_")
+-        and (d / f"{d.name}.py").is_file()
++        and ((d / f"{d.name}.py").is_file() or (d / "_submission_failure.json").is_file())
+     }
+     gt_available = {
+         d.name for d in gt_root.iterdir()
+@@ -845,7 +845,7 @@ def main(argv: list[str] | None = None) -> int:
+     if not args.skip_prepare:
+         prepare_predictions(
+             args, model_dir, results_root, grey_results_root, grey_model_dir,
+-            agent, names, records)
++            agent, [name for name in names if (model_dir / name / f"{name}.py").is_file()], records)
+     else:
+         print("\n[prepare] skipped by --skip-prepare")
+ 
+diff --git a/metrics/image_similarity.py b/metrics/image_similarity.py
+index 95c8ffc..daaafe2 100644
+--- a/metrics/image_similarity.py
++++ b/metrics/image_similarity.py
+@@ -11,6 +11,8 @@ The unified evaluator supplies benchmark paths, agent names and instances.
+ 
+ import argparse
+ import json
++import sys
++sys.modules["kernels"] = None
+ import os
+ import re
+ import time
+@@ -30,17 +32,17 @@ VIEWS = ["Image_005.png", "Image_015.png", "Image_025.png", "Image_035.png"]
+ 
+ ENCODERS = {
+     "siglip2": {
+-        "model_id":  "google/siglip2-so400m-patch16-naflex",
++        "model_id":  os.path.join(os.environ["V2C_MODELS"], "google__siglip2-so400m-patch16-naflex"),
+         "kind":      "siglip",   # uses model.get_image_features
+         "processor": "auto_processor",
+     },
+     "dinov2": {
+-        "model_id":  "facebook/dinov2-large",
++        "model_id":  os.environ["V2C_DINOV2_LARGE"],
+         "kind":      "pooler",   # uses model(**inputs).pooler_output
+         "processor": "image_processor",
+     },
+     "dinov3": {
+-        "model_id":  "facebook/dinov3-vitl16-pretrain-lvd1689m",
++        "model_id":  os.environ["V2C_DINOV3_LARGE"],
+         "kind":      "pooler",
+         "processor": "image_processor",
+     },
+diff --git a/metrics/shape_betti.py b/metrics/shape_betti.py
+index 2319e48..40048c0 100644
+--- a/metrics/shape_betti.py
++++ b/metrics/shape_betti.py
+@@ -181,7 +181,7 @@ def list_instances(model_dir: Path, override: list[str] | None) -> list[Path]:
+     instances = sorted(
+         path for path in model_dir.iterdir()
+         if path.is_dir() and not path.name.startswith("_")
+-        and (path / f"{path.name}.py").is_file())
++        and ((path / f"{path.name}.py").is_file() or (path / "_submission_failure.json").is_file()))
+     if override:
+         keep = set(override)
+         instances = [path for path in instances if path.name in keep]
+diff --git a/metrics/shape_uni3d.py b/metrics/shape_uni3d.py
+index e2c5ed7..b441d8f 100644
+--- a/metrics/shape_uni3d.py
++++ b/metrics/shape_uni3d.py
+@@ -37,6 +37,7 @@ import argparse
+ import json
+ import os
+ import sys
++sys.modules["kernels"] = None  # Disable optional incompatible hub kernels; use reference PyTorch.
+ import time
+ import types
+ from pathlib import Path
+@@ -137,7 +138,7 @@ def load_uni3d_giant(device, dtype=torch.float32):
+     point_encoder = pointcloud_encoder(backbone, args)
+     model = _Uni3D(point_encoder=point_encoder)
+ 
+-    weight_path = hf_hub_download("BAAI/Uni3D", "modelzoo/uni3d-g/model.pt")
++    weight_path = os.path.join(os.environ["V2C_MODELS"], "BAAI__Uni3D/modelzoo/uni3d-g/model.pt")
+     sd = torch.load(weight_path, map_location="cpu", weights_only=False)
+     if isinstance(sd, dict) and "module" in sd:    sd = sd["module"]
+     if isinstance(sd, dict) and "state_dict" in sd: sd = sd["state_dict"]
+@@ -158,7 +159,7 @@ def load_uni3d_giant(device, dtype=torch.float32):
+ def load_clip(device, dtype=torch.float16):
+     model, _, image_preprocess = open_clip.create_model_and_transforms(
+         "EVA02-E-14-plus",
+-        pretrained="laion2b_s9b_b144k",
++        pretrained=os.path.join(os.environ["V2C_MODELS"], "timm__eva02_enormous_patch14_plus_clip_224.laion2b_s9b_b144k/open_clip_model.safetensors"),
+     )
+     tokenizer = open_clip.get_tokenizer("EVA02-E-14-plus")
+     model.to(device=device, dtype=dtype).eval()

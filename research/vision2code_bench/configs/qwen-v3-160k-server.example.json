@@ -1,0 +1,34 @@
+{
+  "ffmpeg_bin": "/absolute/path/to/media-tools/bin",
+  "data_root": "/absolute/path/to/data",
+  "dino_model": "/absolute/path/to/dinov2-large",
+  "dino_preprocessor": "/absolute/path/to/historical-checkout/research/svg_agentic_rl/configs/rewards/dino_preprocessor_448.json",
+  "model_weights": "/absolute/path/to/hf-weights",
+  "scoring_python": "/absolute/path/to/scoring-env/bin/python",
+  "cluster_scoring_python": "/absolute/path/to/scoring-env/bin/python",
+  "scoring_device": "cuda:0",
+  "expected_nodes": 8,
+  "gpus_per_node": 8,
+  "actor_concurrency": 64,
+  "max_running_requests": 16,
+  "context_tokens": 163840,
+  "system_prompt": "/absolute/path/to/historical-checkout/research/svg_agentic_rl/configs/vision2code_harness_v2_system.j2",
+  "scoring_library_paths": [
+    "/absolute/path/to/cuda/compat",
+    "/absolute/path/to/torch/lib"
+  ],
+  "report_deadline_seconds": null,
+  "flashinfer_cache_base": "/tmp/vision2code-flashinfer-cache",
+  "stream_scoring": true,
+  "mtp_steps": 3,
+  "native_image_markers": false,
+  "inference_backend": "vllm",
+  "inference_replicas_per_node": 2,
+  "vllm_python": "/absolute/path/to/vllm-env/bin/python",
+  "vllm_learner_packages": "/absolute/path/to/learner/lib/python3.13/site-packages",
+  "vllm_library_paths": [
+    "/absolute/path/to/cuda/compat",
+    "/absolute/path/to/nvidia/cudnn/lib",
+    "/absolute/path/to/z3/lib"
+  ]
+}

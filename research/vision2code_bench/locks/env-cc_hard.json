@@ -1,0 +1,5 @@
+{
+  "python": "3.12.3 (main, Jul 15 2026, 23:46:41) [GCC 13.3.0]",
+  "package_count": 254,
+  "requirements": "../requirements/cc_hard.txt"
+}

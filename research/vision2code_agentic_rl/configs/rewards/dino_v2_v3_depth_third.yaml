@@ -1,0 +1,8 @@
+# Reward 4: threejs/blender -> (DINOv2 + DINOv3 + Depth)/3; other tasks -> (DINOv2 + DINOv3)/2
+reward_config:
+  encoder: mixed_depth_3d
+  dinov3_model: ./models/dinov3-vitl16-pretrain-lvd1689m
+  depth:
+    model: ./models/Depth-Anything-V2-Small-hf
+    batch_size: 32
+  depth_scope: 3d_only

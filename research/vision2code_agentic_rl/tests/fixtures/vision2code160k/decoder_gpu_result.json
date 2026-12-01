@@ -1,0 +1,129 @@
+{
+  "passed": true,
+  "device": "NVIDIA H800",
+  "checks": [
+    {
+      "kind": "old16_vs_new20_dense",
+      "length": 37,
+      "output_bitwise_equal": true,
+      "lse_bitwise_equal": true
+    },
+    {
+      "kind": "old16_vs_new20_dense",
+      "length": 8191,
+      "output_bitwise_equal": true,
+      "lse_bitwise_equal": true
+    },
+    {
+      "kind": "old16_vs_new20_dense",
+      "length": 8192,
+      "output_bitwise_equal": true,
+      "lse_bitwise_equal": true
+    },
+    {
+      "kind": "old16_vs_new20_dense",
+      "length": 8193,
+      "output_bitwise_equal": true,
+      "lse_bitwise_equal": true
+    },
+    {
+      "kind": "old16_vs_new20_dense",
+      "length": 65536,
+      "output_bitwise_equal": true,
+      "lse_bitwise_equal": true
+    },
+    {
+      "kind": "old16_vs_new20_dense",
+      "length": 131071,
+      "output_bitwise_equal": true,
+      "lse_bitwise_equal": true
+    },
+    {
+      "kind": "old16_vs_new20_dense",
+      "length": 131072,
+      "output_bitwise_equal": true,
+      "lse_bitwise_equal": true
+    },
+    {
+      "kind": "full160k_random_fp32_reference",
+      "length": 163840,
+      "max_absolute_error": 6.103515625e-05,
+      "cosine": 0.9999967813491821
+    },
+    {
+      "kind": "shuffled_paged_kv_uniform_tail",
+      "prefix": 37,
+      "block_size": 1600,
+      "expected": 0.0,
+      "max_absolute_error": 0.0
+    },
+    {
+      "kind": "shuffled_paged_kv_uniform_tail",
+      "prefix": 8191,
+      "block_size": 1600,
+      "expected": 0.0,
+      "max_absolute_error": 0.0
+    },
+    {
+      "kind": "shuffled_paged_kv_uniform_tail",
+      "prefix": 8192,
+      "block_size": 1600,
+      "expected": 0.0,
+      "max_absolute_error": 0.0
+    },
+    {
+      "kind": "shuffled_paged_kv_uniform_tail",
+      "prefix": 8193,
+      "block_size": 1600,
+      "expected": 0.0,
+      "max_absolute_error": 0.0
+    },
+    {
+      "kind": "shuffled_paged_kv_uniform_tail",
+      "prefix": 131072,
+      "block_size": 1600,
+      "expected": 0.0,
+      "max_absolute_error": 0.0
+    },
+    {
+      "kind": "shuffled_paged_kv_uniform_tail",
+      "prefix": 131073,
+      "block_size": 1600,
+      "expected": 7.629336324033172e-06,
+      "max_absolute_error": 5.820766091346741e-11
+    },
+    {
+      "kind": "shuffled_paged_kv_uniform_tail",
+      "prefix": 163840,
+      "block_size": 1600,
+      "expected": 0.2,
+      "max_absolute_error": 0.00019530951976776123
+    },
+    {
+      "kind": "cuda_graph_prefix_replay",
+      "prefix": 37,
+      "expected": 0.0,
+      "max_absolute_error": 0.0
+    },
+    {
+      "kind": "cuda_graph_prefix_replay",
+      "prefix": 131072,
+      "expected": 0.0,
+      "max_absolute_error": 0.0
+    },
+    {
+      "kind": "cuda_graph_prefix_replay",
+      "prefix": 163840,
+      "expected": 0.2,
+      "max_absolute_error": 0.00019530951976776123
+    }
+  ],
+  "original_sha256": "0859c202135fe6d6cc1a6c5c6a4235dfe2f197b4580993c91f7f9e4e56396b3c",
+  "patched_sha256": "3a760dc07ce3b59e598d71b857cad265745bdd84394c0ec0c3e14eccb795c958",
+  "fixed_partition_tokens": 8192,
+  "old_partitions": 16,
+  "new_partitions": 20,
+  "context_tokens": 163840,
+  "training_source_modified": false,
+  "model_generation_calls": 0
+}

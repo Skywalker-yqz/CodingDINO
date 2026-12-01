@@ -1,0 +1,17 @@
+subset: full
+expected_per_benchmark:
+  3dharnessbench: 100
+  cc_hard: 128
+  vfig: 598
+  animweb_bench_official: 124
+  code2video_compass_v2v: 693
+  drawai_bench: 80
+excluded: [animation2code, 3dcodebench, 4dcodebench]
+benchmarks:
+  3dharnessbench: {path: vision2code/img_to_3d/3dharnessbench, output: blender}
+  cc_hard: {path: vision2code/img_to_web/cc_hard, output: html}
+  vfig: {path: vision2code/img_to_svg/vfig, output: svg}
+  animweb_bench_official: {path: video2code/animweb_bench_official, output: html}
+  code2video_compass_v2v: {path: video2code/compass_official_full, output: html}
+  drawai_bench: {path: vision2code/img_to_svg/drawai_bench, output: svg}
+task_prompts_file: vision2code_harness_v2_tasks.yaml

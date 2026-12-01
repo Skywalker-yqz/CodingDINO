@@ -1,0 +1,32 @@
+# Direct Qwen3.8-27B pretrained weights + RL (medium thinking, default)
+# Harness: vision2code_harness_v1 | Context: 160k (163840) | Data: v2.1 | Score Centering: ON
+model: ./models/Qwen3.5-27B
+initialization_mode: base_qwen27b
+data: ./data/rl/vision2code_v2.1/train
+evaluation_data: ./data/rl/vision2code_v2.1/validation
+runtime: ./runtime/learner
+agent_runtime: ./runtime/agent
+dino_model: ./models/dinov2-large
+ffmpeg_bin: /usr/bin
+reward_config:
+  encoder: mixed_depth_3d
+  dinov3_model: ./models/dinov3-vitl16-pretrain-lvd1689m
+  depth:
+    model: ./models/Depth-Anything-V2-Small-hf
+    batch_size: 32
+  depth_scope: 3d_only
+context_tokens: 163840
+thinking: medium
+thinking_budget_tokens: 4096
+score_centering: true
+score_centering_top_logprobs: 32
+flat_logprobs: true
+enable_dynamic_sampling: false
+retain_best_and_latest: true
+prompts_per_step: 32
+rollouts_per_prompt: 8
+max_steps: 100
+max_epochs: 1
+learning_rate: 1.0e-06
+seed: 20261115
+validation_period: 5

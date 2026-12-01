@@ -1,0 +1,73 @@
+diff --git a/examples/latcoder/evaluation/design2code/ocr_free_utils.py b/examples/latcoder/evaluation/design2code/ocr_free_utils.py
+index 4b3bd3c..768b440 100644
+--- a/examples/latcoder/evaluation/design2code/ocr_free_utils.py
++++ b/examples/latcoder/evaluation/design2code/ocr_free_utils.py
+@@ -257,7 +257,8 @@ def get_blocks_ocr_free(html_path, image_path,tmp_dir):
+     html_text_color_tree = flatten_tree(extract_text_with_color(p_html))
+     try:
+         blocks = get_blocks_from_image_diff_pixels(str(image_path), str(p_png), html_text_color_tree, different_pixels)
+-    except:
++    except Exception as exc:
++        raise RuntimeError(f"Official block extraction failed for {p_png}") from exc
+         print(f"[Warning] Unable to get blocks from {p_png}...")
+         os.system(f"rm {str(p_html)} {str(p_png)} {str(p_html_1)} {str(p_png_1)}")
+         return []
+diff --git a/examples/latcoder/html2shot_sync.py b/examples/latcoder/html2shot_sync.py
+index e14901f..446df4f 100755
+--- a/examples/latcoder/html2shot_sync.py
++++ b/examples/latcoder/html2shot_sync.py
+@@ -1,6 +1,6 @@
+ import sys, os
+ sys.path.append(os.path.abspath('.'))
+-from playwright.sync_api import sync_playwright,Page,BrowserContext,Browser
++from playwright.sync_api import sync_playwright,Page,BrowserContext,Browser,TimeoutError as PlaywrightTimeoutError
+ import argparse
+ from PIL import Image
+ import time
+@@ -27,7 +27,13 @@ def take_screenshot_single(browser:Browser, html_content, output_file=None):
+     try:          
+         context:BrowserContext = browser.new_context()
+         page = context.new_page()
+-        page.set_content(html_content, timeout=50000, wait_until='networkidle')
++        try:
++            page.set_content(html_content, timeout=50000, wait_until='networkidle')
++        except PlaywrightTimeoutError:
++            # Persistent external traffic can prevent networkidle after the DOM is ready.
++            # Capture the same loaded page; keep this runtime event visible for audit.
++            page.wait_for_load_state('domcontentloaded', timeout=5000)
++            logger.warning('Official screenshot: networkidle exceeded 50s; using loaded DOM plus original image-readiness wait')
+         all_images_loaded(page, 3)
+ 
+         # Take the screenshot and save to memory
+@@ -43,6 +49,7 @@ def take_screenshot_single(browser:Browser, html_content, output_file=None):
+         logger.error(f"Failed to take screenshot due to: {e}. Generating a blank image.\n \
+                      Tace:\n{exception_info}\
+                      HTML\n:{html_content}")
++        raise  # Evaluation infrastructure failures must not become blank images.
+         # Generate a blank image
+         image = Image.new('RGB', (1280, 960), color='white')
+         if output_file:
+@@ -51,10 +58,15 @@ def take_screenshot_single(browser:Browser, html_content, output_file=None):
+ 
+         
+ def html2shot(html_content,save_path=None):
+-    with sync_playwright() as p:
+-        browser = p.chromium.launch()
+-        result_image = take_screenshot_single(browser, html_content, save_path)
+-        browser.close()
+-
+-
+-    return result_image
+\ No newline at end of file
++    # Retry transient browser process termination; never emit a blank fallback.
++    for attempt in range(3):
++        try:
++            with sync_playwright() as p:
++                browser = p.chromium.launch(args=['--no-zygote', '--in-process-gpu', '--disable-dev-shm-usage', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'])
++                result_image = take_screenshot_single(browser, html_content, save_path)
++                browser.close()
++            return result_image
++        except Exception:
++            if attempt == 2:
++                raise
++            time.sleep(1)
