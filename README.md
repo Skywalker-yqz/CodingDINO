@@ -27,7 +27,7 @@
 
 <p align="center"><a href="#demo">Demo Video</a> · <a href="#deployment-options">Deployment</a> · <a href="#quick-start">Quick Start</a> · <a href="#training">Training</a> · <a href="#evaluation">Evaluation</a> · <a href="#citation">Citation</a></p>
 
-<p align="center"><img src="docs/assets/codingdino/teaser.png" alt="Image and video targets paired with their reconstructed programs across 2D and 3D tasks" width="100%" /></p>
+<p align="center"><img src="docs/assets/codingdino/teaser.png" alt="2D and 3D image and video inputs paired with program renders" width="100%" /></p>
 
 <a id="news"></a>
 
@@ -51,17 +51,17 @@
 
 ## ✨ Highlights
 
-- We propose CodingDINO, a framework that jointly trains a vision-to-code model with a unified harness and agentic RL across 2D and 3D, images and videos.
+- We propose CodingDINO, a framework that jointly trains a vision-to-code model with a unified harness and agentic RL across 2D and 3D, images and videos. This self-training, driven by the consistency between what we see and what the code draws, carries DINO’s label-free principle from features to programs.
 - We study code as a visual representation for LLMs and isolate what interactive training puts into the model. As with a frozen DINO feature, we read the representation out in one pass, and we show that training in the loop improves first draft and reduces the renders needed at inference.
-- CodingDINO ranks first on **10 of 12 headline metrics** across six benchmarks. In a single pass without rendering feedback, CodingDINO-Single retains **85.4%** of this quality on average.
+- CodingDINO surpasses its base model and its teacher and rivals frontier LLMs such as Opus 5.5 and GPT-6 Astra. Across six benchmarks it ranks first on **10 of 12 headline metrics** and in the top three on 10. Without rendering feedback, **CodingDINO-Single** retains **85.4%** of multi-turn quality on average across those 12 metrics.
 
 <a id="representation"></a>
 
 ## 🧩 Code as a Visual Representation
 
-Code makes appearance, geometry, spatial relations, and temporal dynamics explicit, connecting visual observations to the compositional abstractions that LLMs already manipulate.
+Reconstructing images and videos as executable programs makes appearance, geometry, and temporal dynamics explicit. LLMs can directly inspect, reason over, and edit the resulting compositional representations.
 
-CodingDINO generates a program, renders it, and uses the rendered observation to revise the source. In the paper, **CodingDINO-Single** reads out the same trained weights in one pass without rendering feedback. The [harness](#harness) below implements interactive reconstruction.
+**CodingDINO-Single** and **CodingDINO** share the same weights. CodingDINO-Single writes the program directly from the input in one pass. With the [harness](#harness), CodingDINO can inspect renders and revise the program.
 
 <a id="demo"></a>
 
@@ -199,7 +199,7 @@ Select the source format with `--task` for a single input or `task` in a JSONL r
 
 ## 🏋️ Training
 
-Training begins with supervised fine-tuning on verified teacher-generated data, followed by multi-turn RL with execution and visual fidelity rewards. Through a closed loop of program generation, execution, rendering, and revision, the agent learns to inspect rendered outcomes and improve its programs through interaction.
+In the reported experiments, we initialize CodingDINO from **Qwen3.8-27B**, run supervised fine-tuning on verified trajectories of **DeepSeek-V4.1-Flash**, and then train with multi-turn agentic RL in the harness. Trajectory rewards depend on execution validity and visual consistency with the target. The visual score uses frozen DINO features and, for Three.js and Blender, relative depth. [Paper, §4.1](https://arxiv.org/pdf/2611.40817#page=7) · [Reward, Appendix B.3](https://arxiv.org/pdf/2611.40817#page=23)
 
 <p align="center"><img src="docs/assets/codingdino/framework.png" alt="The visual coding harness, supervised fine-tuning and multi-turn reinforcement learning" width="100%" /></p>
 
@@ -207,7 +207,7 @@ Training begins with supervised fine-tuning on verified teacher-generated data, 
 
 The H800 encoder supervises the assistant’s generated reasoning, program edits and tool calls. It requires a supervised `finish` call and masks the synthetic end marker on length-truncated turns. Prepare an export of complete trajectories with accessible media, the matching base model and tokenizer, and a compatible Megatron learner environment. [Trajectory encoder](research/vision2code_sft/fulltrace_encode.py) · [Corpus builder](research/vision2code_sft/fulltrace_corpus.py)
 
-Run from the repository root on Linux. Set the paths to shared locations visible on every training node. Encode the trajectories, seal the corpus, then prepare a run.
+Run from the repository root on Linux, using shared paths visible to every training node. Replace the released SFT example’s `/path/to/Qwen3.5-27B` with the local path to your initialization checkpoint. Encode the trajectories, seal the corpus, then prepare a run.
 
 ```bash
 SFT="$PWD/research/vision2code_sft"
@@ -318,18 +318,18 @@ After scoring, inspect `reports/progress.json` in each mode’s run directory fo
 
 ## 📊 Results
 
-The radar chart compares the multi-turn and single-pass settings across all six benchmarks. Expand the examples below to inspect render budgets and edits to reconstructed scenes.
+The radar chart compares CodingDINO, CodingDINO-Single, and leading baselines across six benchmarks. The paper ranks CodingDINO against the baseline models, excluding its Single variant and training-stage ablations from the headline ranks. [Paper, Fig. 3 and Table 1](https://arxiv.org/pdf/2611.40817#page=8)
 
-<p align="center"><img src="docs/assets/codingdino/benchmark-results.png" alt="Multi-turn and single-pass reconstruction quality across six benchmarks" width="82%" /></p>
+<p align="center"><img src="docs/assets/codingdino/benchmark-results.png" alt="CodingDINO, CodingDINO-Single, and leading baselines on 12 metrics across six benchmarks" width="82%" /></p>
 
 <details>
 <summary>Render budget and reconstruction examples</summary>
 
-<p align="center"><img src="docs/assets/codingdino/render-budget.png" alt="Reconstruction quality as the render budget changes" width="100%" /></p>
+<p align="center"><img src="docs/assets/codingdino/render-budget.png" alt="Share of tasks reaching teacher quality and token cost per task at render budgets of 1, 2, 4, and 6" width="100%" /></p>
 
 <p align="center"><img src="docs/assets/codingdino/threejs-reconstruction.png" alt="Three.js reconstruction of scene layout and viewpoints" width="100%" /></p>
 
-<p align="center"><img src="docs/assets/codingdino/editable-scenes.png" alt="Three.js scenes before and after a single-line code edit" width="100%" /></p>
+<p align="center"><img src="docs/assets/codingdino/editable-scenes.png" alt="Three.js renders before and after raising the camera, widening a carton, or keeping one horse in a herd" width="100%" /></p>
 
 </details>
 

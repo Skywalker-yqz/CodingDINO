@@ -27,7 +27,7 @@
 
 <p align="center"><a href="#demo">演示视频</a> · <a href="#deployment-options">部署</a> · <a href="#quick-start">快速开始</a> · <a href="#training">训练</a> · <a href="#evaluation">评测</a> · <a href="#citation">引用</a></p>
 
-<p align="center"><img src="docs/assets/codingdino/teaser.png" alt="二维与三维任务中的图像、视频目标和程序重建结果" width="100%" /></p>
+<p align="center"><img src="docs/assets/codingdino/teaser.png" alt="二维与三维任务中的图像、视频输入及对应的程序渲染结果" width="100%" /></p>
 
 <a id="news"></a>
 
@@ -51,17 +51,17 @@
 
 ## ✨ 主要贡献
 
-- 我们提出 CodingDINO，在统一的执行与渲染环境中，通过智能体强化学习训练视觉到代码模型，覆盖二维与三维场景、图像与视频。
+- 我们提出 CodingDINO，在统一的执行与渲染环境中，通过智能体强化学习训练视觉到代码模型，覆盖二维与三维场景、图像与视频。这种自训练依靠输入观测与程序渲染结果之间的一致性，将 DINO 的无标签学习原则从特征拓展到程序。
 - 我们研究代码作为大语言模型视觉表征的作用。像读取冻结的 DINO 特征一样，我们通过单次生成读出这一表征，发现闭环训练既提高了初稿质量，也减少了推理所需的渲染次数。
-- 在六项基准的 **12 项主要指标中，CodingDINO 有 10 项排名第一**。无需渲染反馈、仅生成一次的 CodingDINO-Single，平均保留了多轮重建质量的 **85.4%**。
+- CodingDINO 的表现超过了底座模型和教师模型，并可与 Opus 5.5、GPT-6 Astra 等前沿模型相比。在六项基准的 **12 项主要指标中，有 10 项排名第一**，共有 10 项进入前三。**CodingDINO-Single** 无需渲染反馈，在这 12 项指标上平均保留了多轮重建质量的 **85.4%**。
 
 <a id="representation"></a>
 
 ## 🧩 以代码表征视觉
 
-代码可以显式表达外观、几何、空间关系和时间动态，将视觉观测与大语言模型已能操作的组合式抽象联系起来。
+用可执行程序重建图像和视频，可以显式表达外观、几何和随时间的变化。大语言模型可以直接检查这种组合式表征，对其进行推理和编辑。
 
-CodingDINO 生成程序，渲染并观察结果，再据此修改源码。论文中的 **CodingDINO-Single** 使用同一组训练权重，一次生成代码，不接收渲染反馈。下文的 [Harness](#harness) 用于交互式重建。
+**CodingDINO-Single** 与 **CodingDINO** 使用相同的权重。CodingDINO-Single 根据输入一次写出程序。CodingDINO 则可以在 [Harness](#harness) 中查看渲染结果并修改程序。
 
 <a id="demo"></a>
 
@@ -199,7 +199,7 @@ vllm serve ./checkpoints/sft_qwen27b_medium/hf_final \
 
 ## 🏋️ 训练
 
-训练先用经过验证的教师生成数据进行监督微调，再通过执行反馈和视觉保真度奖励开展多轮强化学习。智能体生成并执行程序，检查渲染结果，再根据观察修订代码。
+在论文实验中，我们以 **Qwen3.8-27B** 为底座，使用经验证的 **DeepSeek-V4.1-Flash** 轨迹进行监督微调，再在同一执行环境中开展多轮智能体强化学习。每条轨迹的奖励取决于程序执行的有效性，以及渲染结果与目标观测的视觉一致性。视觉评分使用冻结的 DINO 特征，Three.js 和 Blender 任务还使用相对深度。[论文 §4.1](https://arxiv.org/pdf/2611.40817#page=7) · [奖励函数，附录 B.3](https://arxiv.org/pdf/2611.40817#page=23)
 
 <p align="center"><img src="docs/assets/codingdino/framework.png" alt="视觉编程环境、监督微调与多轮强化学习流程" width="100%" /></p>
 
@@ -207,7 +207,7 @@ vllm serve ./checkpoints/sft_qwen27b_medium/hf_final \
 
 H800 编码器对助手生成的推理、程序修改和工具调用计算损失。轨迹必须包含参与监督的 `finish` 调用，因长度上限而截断的回合会屏蔽合成的结束标记。需要准备含可访问媒体的完整轨迹、匹配的底座模型与分词器，以及 兼容的 Megatron 训练环境。 [轨迹编码器](research/vision2code_sft/fulltrace_encode.py) · [语料整理脚本](research/vision2code_sft/fulltrace_corpus.py)
 
-在 Linux 仓库根目录执行，使用所有节点均可访问的共享路径。依次编码轨迹、整理语料并创建训练目录。
+在 Linux 上从仓库根目录运行，使用所有训练节点均可访问的共享路径。请将发布版 SFT 示例中的 `/path/to/Qwen3.5-27B` 换成实际用于初始化训练的本地检查点路径。依次编码轨迹、整理语料并创建训练目录。
 
 ```bash
 SFT="$PWD/research/vision2code_sft"
@@ -318,18 +318,18 @@ python3 "$RUN/collect_campaign.py" --campaign "$CAMPAIGN"
 
 ## 📊 结果
 
-下图对比了多轮重建和单次生成在六项基准上的表现。展开下方示例可查看渲染预算对结果的影响，以及修改重建场景代码后的效果。
+雷达图对比了 CodingDINO、CodingDINO-Single 和主要基线模型在六项基准上的表现。论文对主要指标排名时，将 CodingDINO 与基线模型比较，单次生成变体和训练阶段的消融模型不计入排名。[论文图 3 和表 1](https://arxiv.org/pdf/2611.40817#page=8)
 
-<p align="center"><img src="docs/assets/codingdino/benchmark-results.png" alt="六项基准的多轮与单次生成重建质量对比" width="82%" /></p>
+<p align="center"><img src="docs/assets/codingdino/benchmark-results.png" alt="CodingDINO、CodingDINO-Single 和主要基线在六项基准、12 项指标上的表现" width="82%" /></p>
 
 <details>
 <summary>渲染预算与重建示例</summary>
 
-<p align="center"><img src="docs/assets/codingdino/render-budget.png" alt="不同渲染预算下的重建质量" width="100%" /></p>
+<p align="center"><img src="docs/assets/codingdino/render-budget.png" alt="渲染预算为 1、2、4、6 次时，达到教师质量的任务比例和每项任务的 token 开销" width="100%" /></p>
 
 <p align="center"><img src="docs/assets/codingdino/threejs-reconstruction.png" alt="使用 Three.js 重建场景布局与视角" width="100%" /></p>
 
-<p align="center"><img src="docs/assets/codingdino/editable-scenes.png" alt="修改一行代码前后的 Three.js 场景" width="100%" /></p>
+<p align="center"><img src="docs/assets/codingdino/editable-scenes.png" alt="抬高摄像机、加宽纸箱或仅保留马群中的一匹马，Three.js 场景在修改前后的渲染对比" width="100%" /></p>
 
 </details>
 
