@@ -15,7 +15,7 @@
   <a href="https://arxiv.org/abs/2611.40817"><img src="https://img.shields.io/badge/%F0%9F%93%98%20Paper-b53f4c?style=flat-square" alt="📘 Paper" /></a>
   <a href="https://arxiv.org/pdf/2611.40817"><img src="https://img.shields.io/badge/%F0%9F%93%84%20PDF-b53f4c?style=flat-square" alt="📄 PDF" /></a>
   <a href="https://huggingface.co/Skywalker0410/CodingDINO"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20HF%20Model-cb8625?style=flat-square" alt="🤗 HF Model" /></a>
-  <a href="https://www.modelscope.ai/models/Skywalker0410/CodingDINO"><img src="https://raw.githubusercontent.com/groundingpi/GroundingPI/main/docs/assets/modelscope.svg" alt="ModelScope" /></a>
+  <img src="https://img.shields.io/badge/ModelScope-Coming%20soon-777777?style=flat-square" alt="ModelScope · Coming soon" />
   <a href="https://skywalker-yqz.github.io/CodingDINO/"><img src="https://img.shields.io/badge/%F0%9F%8C%90%20Project%20Page-367ab5?style=flat-square" alt="🌐 Project Page" /></a>
   <a href="https://github.com/Skywalker-yqz/CodingDINO"><img src="https://img.shields.io/badge/%F0%9F%92%BB%20GitHub-30363d?style=flat-square" alt="💻 GitHub" /></a>
 </p>
@@ -28,6 +28,15 @@
 <p align="center"><a href="#demo">Demo Video</a> · <a href="#deployment-options">Deployment</a> · <a href="#quick-start">Quick Start</a> · <a href="#training">Training</a> · <a href="#evaluation">Evaluation</a> · <a href="#citation">Citation</a></p>
 
 <p align="center"><img src="docs/assets/codingdino/teaser.png" alt="Image and video targets paired with their reconstructed programs across 2D and 3D tasks" width="100%" /></p>
+
+<a id="news"></a>
+
+## 📰 News
+
+- **2026-12-01** · The [CodingDINO code](https://github.com/Skywalker-yqz/CodingDINO) is now available.
+- **2026-11-30** · The [model weights](https://huggingface.co/Skywalker0410/CodingDINO) are available on Hugging Face.
+- **2026-11-30** · The CodingDINO paper is available on [arXiv](https://arxiv.org/abs/2611.40817) ([PDF](https://arxiv.org/pdf/2611.40817)).
+- **2026-11-27** · The [project page](https://skywalker-yqz.github.io/CodingDINO/) is live.
 
 <a id="contents"></a>
 
@@ -68,7 +77,7 @@ CodingDINO generates a program, renders it, and uses the rendered observation to
 
 Use the local code checkout and a compatible checkpoint with its tokenizer. The harness accepts a local base model or a Hugging Face export. Run the examples below from the repository root.
 
-[GitHub](https://github.com/Skywalker-yqz/CodingDINO) · [Hugging Face](https://huggingface.co/Skywalker0410/CodingDINO) · [ModelScope](https://www.modelscope.ai/models/Skywalker0410/CodingDINO)
+[GitHub](https://github.com/Skywalker-yqz/CodingDINO) · [Hugging Face](https://huggingface.co/Skywalker0410/CodingDINO) · ModelScope (coming soon)
 
 <a id="deployment-options"></a>
 

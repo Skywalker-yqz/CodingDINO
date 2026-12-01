@@ -15,7 +15,7 @@
   <a href="https://arxiv.org/abs/2611.40817"><img src="https://img.shields.io/badge/%F0%9F%93%98%20Paper-b53f4c?style=flat-square" alt="📘 Paper" /></a>
   <a href="https://arxiv.org/pdf/2611.40817"><img src="https://img.shields.io/badge/%F0%9F%93%84%20PDF-b53f4c?style=flat-square" alt="📄 PDF" /></a>
   <a href="https://huggingface.co/Skywalker0410/CodingDINO"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20HF%20Model-cb8625?style=flat-square" alt="🤗 HF Model" /></a>
-  <a href="https://www.modelscope.ai/models/Skywalker0410/CodingDINO"><img src="https://raw.githubusercontent.com/groundingpi/GroundingPI/main/docs/assets/modelscope.svg" alt="ModelScope" /></a>
+  <img src="https://img.shields.io/badge/ModelScope-%E5%8D%B3%E5%B0%86%E4%B8%8A%E7%BA%BF-777777?style=flat-square" alt="ModelScope · 即将上线" />
   <a href="https://skywalker-yqz.github.io/CodingDINO/"><img src="https://img.shields.io/badge/%F0%9F%8C%90%20Project%20Page-367ab5?style=flat-square" alt="🌐 Project Page" /></a>
   <a href="https://github.com/Skywalker-yqz/CodingDINO"><img src="https://img.shields.io/badge/%F0%9F%92%BB%20GitHub-30363d?style=flat-square" alt="💻 GitHub" /></a>
 </p>
@@ -28,6 +28,15 @@
 <p align="center"><a href="#demo">演示视频</a> · <a href="#deployment-options">部署</a> · <a href="#quick-start">快速开始</a> · <a href="#training">训练</a> · <a href="#evaluation">评测</a> · <a href="#citation">引用</a></p>
 
 <p align="center"><img src="docs/assets/codingdino/teaser.png" alt="二维与三维任务中的图像、视频目标和程序重建结果" width="100%" /></p>
+
+<a id="news"></a>
+
+## 📰 新闻
+
+- **2026-12-01** · [CodingDINO 代码](https://github.com/Skywalker-yqz/CodingDINO)已公开。
+- **2026-11-30** · [模型权重](https://huggingface.co/Skywalker0410/CodingDINO)已在 Hugging Face 上线。
+- **2026-11-30** · CodingDINO 论文已发布至 [arXiv](https://arxiv.org/abs/2611.40817)（[PDF](https://arxiv.org/pdf/2611.40817)）。
+- **2026-11-27** · [项目主页](https://skywalker-yqz.github.io/CodingDINO/)已上线。
 
 <a id="contents"></a>
 
@@ -68,7 +77,7 @@ CodingDINO 生成程序，渲染并观察结果，再据此修改源码。论文
 
 准备本地代码、模型权重和匹配的分词器。Harness 支持本地底座模型或 Hugging Face 格式的导出权重。以下示例均从仓库根目录运行。
 
-[GitHub](https://github.com/Skywalker-yqz/CodingDINO) · [Hugging Face](https://huggingface.co/Skywalker0410/CodingDINO) · [ModelScope](https://www.modelscope.ai/models/Skywalker0410/CodingDINO)
+[GitHub](https://github.com/Skywalker-yqz/CodingDINO) · [Hugging Face](https://huggingface.co/Skywalker0410/CodingDINO) · ModelScope（即将上线）
 
 <a id="deployment-options"></a>
 
