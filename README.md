@@ -16,7 +16,7 @@
   <a href="https://arxiv.org/pdf/2611.40817"><img src="https://img.shields.io/badge/%F0%9F%93%84%20PDF-b53f4c?style=flat-square" alt="📄 PDF" /></a>
   <a href="https://huggingface.co/Skywalker0410/CodingDINO"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20HF%20Model-cb8625?style=flat-square" alt="🤗 HF Model" /></a>
   <a href="https://huggingface.co/spaces/hugging-apps/codingdino"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20HF%20Demo-cb8625?style=flat-square" alt="🤗 HF Demo" /></a>
-  <img src="https://img.shields.io/badge/ModelScope-Coming%20soon-777777?style=flat-square" alt="ModelScope · Coming soon" />
+  <a href="https://www.modelscope.ai/models/Skywalker0410/CodingDINO"><img src="https://raw.githubusercontent.com/groundingpi/GroundingPI/main/docs/assets/modelscope.svg" alt="ModelScope" /></a>
   <a href="https://skywalker-yqz.github.io/CodingDINO/"><img src="https://img.shields.io/badge/%F0%9F%8C%90%20Project%20Page-367ab5?style=flat-square" alt="🌐 Project Page" /></a>
   <a href="https://github.com/Skywalker-yqz/CodingDINO"><img src="https://img.shields.io/badge/%F0%9F%92%BB%20GitHub-30363d?style=flat-square" alt="💻 GitHub" /></a>
 </p>
@@ -78,7 +78,7 @@ Reconstructing images and videos as executable programs makes appearance, geomet
 
 Use the local code checkout and a compatible checkpoint with its tokenizer. The harness accepts a local base model or a Hugging Face export. Run the examples below from the repository root.
 
-[GitHub](https://github.com/Skywalker-yqz/CodingDINO) · [Hugging Face](https://huggingface.co/Skywalker0410/CodingDINO) · ModelScope (coming soon)
+[GitHub](https://github.com/Skywalker-yqz/CodingDINO) · [Hugging Face](https://huggingface.co/Skywalker0410/CodingDINO) · [ModelScope](https://www.modelscope.ai/models/Skywalker0410/CodingDINO)
 
 <a id="deployment-options"></a>
 
