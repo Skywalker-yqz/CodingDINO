@@ -349,6 +349,15 @@ The radar chart compares CodingDINO, CodingDINO-Single, and leading baselines ac
 
 ## 📖 Citation
 
+```bibtex
+@article{yu2026codingdino,
+  title={{CodingDINO}: Learning to Represent What We See as Code with Agentic Reinforcement Learning},
+  author={Yu, Qize and Zhang, Hanzhen and Chen, Yue and Lu, Jiarui and Chen, Tianxing and Huang, Siqiao and Song, Wenxuan and He, Minghua and Wang, Yuran and Niu, Junbo and others},
+  journal={arXiv preprint arXiv:2611.40817},
+  year={2026}
+}
+```
+
 <a id="license"></a>
 
 ## 📄 License

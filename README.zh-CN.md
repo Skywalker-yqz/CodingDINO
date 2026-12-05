@@ -349,6 +349,15 @@ python3 "$RUN/collect_campaign.py" --campaign "$CAMPAIGN"
 
 ## 📖 引用
 
+```bibtex
+@article{yu2026codingdino,
+  title={{CodingDINO}: Learning to Represent What We See as Code with Agentic Reinforcement Learning},
+  author={Yu, Qize and Zhang, Hanzhen and Chen, Yue and Lu, Jiarui and Chen, Tianxing and Huang, Siqiao and Song, Wenxuan and He, Minghua and Wang, Yuran and Niu, Junbo and others},
+  journal={arXiv preprint arXiv:2611.40817},
+  year={2026}
+}
+```
+
 <a id="license"></a>
 
 ## 📄 许可
