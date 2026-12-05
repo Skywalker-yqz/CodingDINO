@@ -15,6 +15,7 @@
   <a href="https://arxiv.org/abs/2611.40817"><img src="https://img.shields.io/badge/%F0%9F%93%98%20Paper-b53f4c?style=flat-square" alt="📘 Paper" /></a>
   <a href="https://arxiv.org/pdf/2611.40817"><img src="https://img.shields.io/badge/%F0%9F%93%84%20PDF-b53f4c?style=flat-square" alt="📄 PDF" /></a>
   <a href="https://huggingface.co/Skywalker0410/CodingDINO"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20HF%20Model-cb8625?style=flat-square" alt="🤗 HF Model" /></a>
+  <a href="https://huggingface.co/spaces/hugging-apps/codingdino"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20HF%20Demo-cb8625?style=flat-square" alt="🤗 HF Demo" /></a>
   <img src="https://img.shields.io/badge/ModelScope-%E5%8D%B3%E5%B0%86%E4%B8%8A%E7%BA%BF-777777?style=flat-square" alt="ModelScope · 即将上线" />
   <a href="https://skywalker-yqz.github.io/CodingDINO/"><img src="https://img.shields.io/badge/%F0%9F%8C%90%20Project%20Page-367ab5?style=flat-square" alt="🌐 Project Page" /></a>
   <a href="https://github.com/Skywalker-yqz/CodingDINO"><img src="https://img.shields.io/badge/%F0%9F%92%BB%20GitHub-30363d?style=flat-square" alt="💻 GitHub" /></a>
